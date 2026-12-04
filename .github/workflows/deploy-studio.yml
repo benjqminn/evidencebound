@@ -1,0 +1,87 @@
+name: Deploy Studio to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: studio-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Build Studio
+        working-directory: studio
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Prepare and verify the Pages files
+        working-directory: studio/dist
+        shell: bash
+        run: |
+          rm .vite/manifest.json
+          rmdir .vite
+          cp ../../LICENSE licenses/component-licenses.txt
+          cp ../../LICENSES/MIT.txt ../../LICENSES/CC-BY-4.0.txt licenses/
+
+          shopt -s nullglob
+          scripts=(assets/index-*.js)
+          styles=(assets/index-*.css)
+          fonts=(assets/manrope-*.woff2)
+          test "${#scripts[@]}" -eq 1
+          test "${#styles[@]}" -eq 1
+          test "${#fonts[@]}" -eq 1
+          expected=(
+            licenses/component-licenses.txt licenses/CC-BY-4.0.txt licenses/MIT.txt
+            index.html mark.svg
+            "${scripts[@]}" "${styles[@]}" "${fonts[@]}"
+            data/research.json data/studio.json licenses/third-party.txt
+            research/citation.cff research/methods.html
+            research/missing-label-bounds.svg research/synthetic-case-1.0.0.schema.json
+          )
+          test -z "$(find . ! -type d ! -type f -print -quit)"
+          diff -u <(printf '%s\n' "${expected[@]}" | LC_ALL=C sort) \
+            <(find . -type f -printf '%P\n' | LC_ALL=C sort)
+          grep -q 'Content-Security-Policy' index.html
+          sum=$(printf '%s\0' "${expected[@]}" | LC_ALL=C sort -z | xargs -0 sha256sum)
+          {
+            printf '### Studio payload\n\nSource commit: %s\n\n' "$GITHUB_SHA"
+            printf '\x60\x60\x60text\n%s\n\x60\x60\x60\n' "$sum"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the Pages artifact
+        id: artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: studio/dist
+          retention-days: 7
+      - name: Record the artifact ID
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.artifact.outputs.artifact_id }}
+        run: printf '\nArtifact github-pages ID **%s**\n' "$PAGES_ARTIFACT_ID" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

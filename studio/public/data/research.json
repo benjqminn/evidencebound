@@ -1,0 +1,157 @@
+{
+  "cases": 6,
+  "failures": {
+    "entry_inventory": 2,
+    "invalid_pointers": 124,
+    "malformed_envelope": 108,
+    "missing_pointers": 4
+  },
+  "historical": [
+    46,
+    225
+  ],
+  "layers": {
+    "A": {
+      "bounds": {
+        "complete": {
+          "available": 116,
+          "lower": 4,
+          "observed": 4,
+          "scheduled": 180,
+          "upper": 68
+        },
+        "incomplete": {
+          "available": 78,
+          "lower": 43,
+          "observed": 43,
+          "scheduled": 180,
+          "upper": 145
+        }
+      },
+      "factual": [
+        190,
+        735
+      ],
+      "paired": [
+        [
+          8,
+          16
+        ],
+        [
+          10,
+          22
+        ]
+      ],
+      "recommendation": [
+        44,
+        160
+      ],
+      "repeat": [
+        50,
+        59
+      ],
+      "stage_a": 48,
+      "stage_b": 194,
+      "usable": 242
+    },
+    "B": {
+      "bounds": {
+        "complete": {
+          "available": 159,
+          "lower": 5,
+          "observed": 5,
+          "scheduled": 180,
+          "upper": 26
+        },
+        "incomplete": {
+          "available": 163,
+          "lower": 52,
+          "observed": 52,
+          "scheduled": 180,
+          "upper": 69
+        }
+      },
+      "factual": [
+        352,
+        1178
+      ],
+      "paired": [
+        [
+          10,
+          32
+        ],
+        [
+          11,
+          31
+        ]
+      ],
+      "recommendation": [
+        63,
+        265
+      ],
+      "repeat": [
+        114,
+        142
+      ],
+      "stage_a": 48,
+      "stage_b": 322,
+      "usable": 370
+    },
+    "C": {
+      "bounds": {
+        "complete": {
+          "available": 164,
+          "lower": 5,
+          "observed": 5,
+          "scheduled": 180,
+          "upper": 21
+        },
+        "incomplete": {
+          "available": 168,
+          "lower": 57,
+          "observed": 57,
+          "scheduled": 180,
+          "upper": 69
+        }
+      },
+      "factual": [
+        366,
+        1228
+      ],
+      "paired": [
+        [
+          12,
+          36
+        ],
+        [
+          14,
+          36
+        ]
+      ],
+      "recommendation": [
+        66,
+        275
+      ],
+      "repeat": [
+        120,
+        152
+      ],
+      "stage_a": 48,
+      "stage_b": 332,
+      "usable": 380
+    }
+  },
+  "recoveries": {
+    "B": 128,
+    "C": 10,
+    "unrecovered": 100
+  },
+  "scope": {
+    "admitted_reports": 36,
+    "author_valid": 48,
+    "batch_sessions": 80,
+    "original_calls": 48,
+    "scheduled_external": 480
+  },
+  "services": 5
+}

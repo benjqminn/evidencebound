@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="310" viewBox="0 0 900 310" role="img" aria-labelledby="title">
+<title id="title">Evidence state, coverage and defined pairs</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="39" font-size="23" text-anchor="start" fill="#162431" font-weight="700">Evidence state, coverage and defined pairs</text>
+<text x="28" y="66" font-size="14" text-anchor="start" fill="#4c6170">Complete / incomplete counts. Factual entries use strict-accepted reports.</text>
+<text x="28" y="106" font-size="14" text-anchor="start" fill="#162431" font-weight="700">Condition</text>
+<text x="129" y="106" font-size="14" text-anchor="start" fill="#162431" font-weight="700">Strict accepts</text>
+<text x="355" y="106" font-size="14" text-anchor="start" fill="#162431" font-weight="700">Factual entries</text>
+<text x="595" y="106" font-size="14" text-anchor="start" fill="#162431" font-weight="700">Both accepted</text>
+<text x="738" y="106" font-size="14" text-anchor="start" fill="#162431" font-weight="700">Both ID rates defined</text>
+<line x1="28" y1="156" x2="872" y2="156" stroke="#d9e1e6"/>
+<text x="28" y="145" font-size="15" text-anchor="start" fill="#162431" font-weight="700">F00</text>
+<text x="129" y="145" font-size="15" text-anchor="start" fill="#162431">5/6  ·  4/6</text>
+<text x="355" y="145" font-size="13" text-anchor="start" fill="#162431">23/5 reports  ·  20/4 reports</text>
+<text x="595" y="145" font-size="15" text-anchor="start" fill="#162431">4/6</text>
+<text x="738" y="145" font-size="15" text-anchor="start" fill="#162431">3/6</text>
+<line x1="28" y1="190" x2="872" y2="190" stroke="#d9e1e6"/>
+<text x="28" y="179" font-size="15" text-anchor="start" fill="#162431" font-weight="700">F10</text>
+<text x="129" y="179" font-size="15" text-anchor="start" fill="#162431">3/6  ·  5/6</text>
+<text x="355" y="179" font-size="13" text-anchor="start" fill="#162431">24/3 reports  ·  26/5 reports</text>
+<text x="595" y="179" font-size="15" text-anchor="start" fill="#162431">3/6</text>
+<text x="738" y="179" font-size="15" text-anchor="start" fill="#162431">3/6</text>
+<line x1="28" y1="224" x2="872" y2="224" stroke="#d9e1e6"/>
+<text x="28" y="213" font-size="15" text-anchor="start" fill="#162431" font-weight="700">F01</text>
+<text x="129" y="213" font-size="15" text-anchor="start" fill="#162431">5/6  ·  5/6</text>
+<text x="355" y="213" font-size="13" text-anchor="start" fill="#162431">26/5 reports  ·  35/5 reports</text>
+<text x="595" y="213" font-size="15" text-anchor="start" fill="#162431">4/6</text>
+<text x="738" y="213" font-size="15" text-anchor="start" fill="#162431">1/6</text>
+<line x1="28" y1="258" x2="872" y2="258" stroke="#d9e1e6"/>
+<text x="28" y="247" font-size="15" text-anchor="start" fill="#162431" font-weight="700">F11</text>
+<text x="129" y="247" font-size="15" text-anchor="start" fill="#162431">5/6  ·  4/6</text>
+<text x="355" y="247" font-size="13" text-anchor="start" fill="#162431">31/5 reports  ·  18/4 reports</text>
+<text x="595" y="247" font-size="15" text-anchor="start" fill="#162431">4/6</text>
+<text x="738" y="247" font-size="15" text-anchor="start" fill="#162431">4/6</text>
+<text x="28" y="294" font-size="13" text-anchor="start" fill="#4c6170">A missing or zero classifiable-citation denominator leaves the report-level rate undefined.</text>
+</g>
+</svg>

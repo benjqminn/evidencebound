@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="445" viewBox="0 0 900 445" role="img" aria-labelledby="title">
+<title id="title">Report verdict agreement on jointly assessable reports</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="39" font-size="23" text-anchor="start" fill="#162431" font-weight="700">Report verdict agreement on jointly assessable reports</text>
+<text x="28" y="70" font-size="15" text-anchor="start" fill="#162431">Matching / jointly assessable reports. Each pair had 36 planned reports per pass.</text>
+<text x="27" y="110" font-size="18" text-anchor="start" fill="#162431" font-weight="700">Pass 1</text>
+<text x="27" y="176" font-size="13" text-anchor="start" fill="#162431">ChatGPT</text>
+<text x="124" y="142" font-size="11" text-anchor="middle" fill="#162431">ChatGPT</text>
+<rect x="157" y="156" width="59.00" height="35" fill="#41848b"/>
+<text x="186" y="179" font-size="14" text-anchor="middle" fill="white">13/17</text>
+<rect x="219" y="156" width="59.00" height="35" fill="#2e7880"/>
+<text x="248" y="179" font-size="14" text-anchor="middle" fill="white">11/13</text>
+<rect x="281" y="156" width="59.00" height="35" fill="#80abb0"/>
+<text x="310" y="179" font-size="14" text-anchor="middle" fill="#162431">8/16</text>
+<rect x="343" y="156" width="59.00" height="35" fill="#62989f"/>
+<text x="372" y="179" font-size="14" text-anchor="middle" fill="white">5/8</text>
+<text x="27" y="220" font-size="13" text-anchor="start" fill="#162431">Claude</text>
+<text x="186" y="142" font-size="11" text-anchor="middle" fill="#162431">Claude</text>
+<rect x="219" y="200" width="59.00" height="35" fill="#4a8991"/>
+<text x="248" y="223" font-size="14" text-anchor="middle" fill="white">8/11</text>
+<rect x="281" y="200" width="59.00" height="35" fill="#62989f"/>
+<text x="310" y="223" font-size="14" text-anchor="middle" fill="white">5/8</text>
+<rect x="343" y="200" width="59.00" height="35" fill="#2c767f"/>
+<text x="372" y="223" font-size="14" text-anchor="middle" fill="white">6/7</text>
+<text x="27" y="264" font-size="13" text-anchor="start" fill="#162431">Gemini</text>
+<text x="248" y="142" font-size="11" text-anchor="middle" fill="#162431">Gemini</text>
+<rect x="281" y="244" width="59.00" height="35" fill="#72a3a8"/>
+<text x="310" y="267" font-size="14" text-anchor="middle" fill="#162431">5/9</text>
+<rect x="343" y="244" width="59.00" height="35" fill="#62989f"/>
+<text x="372" y="267" font-size="14" text-anchor="middle" fill="white">5/8</text>
+<text x="27" y="308" font-size="13" text-anchor="start" fill="#162431">DeepSeek</text>
+<text x="310" y="142" font-size="11" text-anchor="middle" fill="#162431">DeepSeek</text>
+<rect x="343" y="288" width="59.00" height="35" fill="#589299"/>
+<text x="372" y="311" font-size="14" text-anchor="middle" fill="white">2/3</text>
+<text x="27" y="352" font-size="13" text-anchor="start" fill="#162431">Copilot</text>
+<text x="372" y="142" font-size="11" text-anchor="middle" fill="#162431">Copilot</text>
+<text x="467" y="110" font-size="18" text-anchor="start" fill="#162431" font-weight="700">Pass 2</text>
+<text x="467" y="176" font-size="13" text-anchor="start" fill="#162431">ChatGPT</text>
+<text x="564" y="142" font-size="11" text-anchor="middle" fill="#162431">ChatGPT</text>
+<rect x="597" y="156" width="59.00" height="35" fill="#3e828a"/>
+<text x="626" y="179" font-size="14" text-anchor="middle" fill="white">21/27</text>
+<rect x="659" y="156" width="59.00" height="35" fill="#3e828a"/>
+<text x="688" y="179" font-size="14" text-anchor="middle" fill="white">7/9</text>
+<rect x="721" y="156" width="59.00" height="35" fill="#8ab2b6"/>
+<text x="750" y="179" font-size="14" text-anchor="middle" fill="#162431">10/22</text>
+<rect x="783" y="156" width="59.00" height="35" fill="#0a616b"/>
+<text x="812" y="179" font-size="14" text-anchor="middle" fill="white">6/6</text>
+<text x="467" y="220" font-size="13" text-anchor="start" fill="#162431">Claude</text>
+<text x="626" y="142" font-size="11" text-anchor="middle" fill="#162431">Claude</text>
+<rect x="659" y="200" width="59.00" height="35" fill="#217079"/>
+<text x="688" y="223" font-size="14" text-anchor="middle" fill="white">9/10</text>
+<rect x="721" y="200" width="59.00" height="35" fill="#75a4aa"/>
+<text x="750" y="223" font-size="14" text-anchor="middle" fill="#162431">12/22</text>
+<rect x="783" y="200" width="59.00" height="35" fill="#0a616b"/>
+<text x="812" y="223" font-size="14" text-anchor="middle" fill="white">6/6</text>
+<text x="467" y="264" font-size="13" text-anchor="start" fill="#162431">Gemini</text>
+<text x="688" y="142" font-size="11" text-anchor="middle" fill="#162431">Gemini</text>
+<rect x="721" y="244" width="59.00" height="35" fill="#6fa0a6"/>
+<text x="750" y="267" font-size="14" text-anchor="middle" fill="white">4/7</text>
+<rect x="783" y="244" width="59.00" height="35" fill="#0a616b"/>
+<text x="812" y="267" font-size="14" text-anchor="middle" fill="white">4/4</text>
+<text x="467" y="308" font-size="13" text-anchor="start" fill="#162431">DeepSeek</text>
+<text x="750" y="142" font-size="11" text-anchor="middle" fill="#162431">DeepSeek</text>
+<rect x="783" y="288" width="59.00" height="35" fill="#45868e"/>
+<text x="812" y="311" font-size="14" text-anchor="middle" fill="white">3/4</text>
+<text x="467" y="352" font-size="13" text-anchor="start" fill="#162431">Copilot</text>
+<text x="812" y="142" font-size="11" text-anchor="middle" fill="#162431">Copilot</text>
+<text x="28" y="412" font-size="14" text-anchor="start" fill="#4c6170">Darker cells indicate higher agreement. Some fractions rely on very few reports.</text>
+</g>
+</svg>

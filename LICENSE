@@ -1,0 +1,38 @@
+EvidenceBound component licenses
+Copyright (c) 2026 Benjamin Taylor
+
+MIT
+The MIT License covers the original EvidenceBound Studio software,
+including its application source, build and test configuration, tests,
+and demonstration schema, and the original reproduction scripts and
+their supporting code and configuration. This includes the original
+validation workflow. The complete text is in LICENSES/MIT.txt.
+
+Creative Commons Attribution 4.0 International
+CC BY 4.0 covers Benjamin Taylor's eligible original contributions to
+the aggregate data, scientific figures, manuscript and LaTeX source,
+documentation, and authored visuals in this repository. This includes
+the original portions of research/aggregates/, research/figures/,
+research/manuscript/, docs/, and assets/screenshots/, as well as
+Studio's research aggregates, research figure, documentation, and
+authored mark. Credit Benjamin Taylor and cite the applicable research
+record when reusing research materials. The complete text is in
+LICENSES/CC-BY-4.0.txt.
+
+Scientific preprint: https://doi.org/10.5281/zenodo.24803905
+Aggregate reproduction package: https://doi.org/10.5281/zenodo.24834593
+The archived deposits retain their published bytes and notices.
+The fictional Studio demonstration data in studio/public/data/studio.json
+is included for use in Studio and retains its existing rights.
+
+Third-party materials
+Third-party material retains its applicable terms and attribution.
+See studio/public/licenses/third-party.txt for React, React DOM,
+scheduler, Lucide, Feather, and Manrope notices. The unmodified
+research/manuscript/spmpsci.bst retains its LaTeX Project Public
+License terms, with the accompanying text in
+research/manuscript/LPPL-1.3c.txt. Arial font subsets are distributed
+only as embedded in the PDFs under the applicable font embedding terms.
+The manuscript also embeds Computer Modern font subsets under the
+applicable AMSFonts terms. The supplied Zenodo DOI badge retains its
+provider attribution and links to the manuscript DOI.

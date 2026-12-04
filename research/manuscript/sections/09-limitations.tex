@@ -1,0 +1,59 @@
+\section{Limitations and Threats to Validity}\label{sec:limitations}
+
+Several limitations constrain the interpretation and generalizability of the reported findings. These concerns involve the experimental design, the construction of the investigation cases, the availability of semantic assessments, and the retrospective nature of certain analyses.
+
+\subsection{Internal Validity}
+
+The namespace experiments incorporated cases selected because they had previously exhibited source-reference errors. Consequently, the resulting sample may overrepresent the particular failure pattern that motivated the intervention.
+
+Changing the representation of source identifiers also changed aspects of the model's input, including token length. Although experimental arms preserved the surrounding evidence and used matched case-level seeds, the observed differences cannot be attributed exclusively to the semantic distinction introduced by namespacing.
+
+Differential report rejection further limited the comparison. Three namespaced responses failed strict validation, leaving only three paired case blocks with defined primary measurements. The available comparisons therefore represent a selected subset of the scheduled experiments.
+
+Similar limitations apply to the evidence-sufficiency experiment. Removing a decisive record changed the evidentiary content, record count, and prompt length simultaneously. The experiment cannot independently isolate the contribution of each change.
+
+\subsection{Construct Validity}
+
+Several measurements used throughout EvidenceBound represent specific aspects of investigative performance rather than comprehensive factual reliability.
+
+A valid source reference establishes that an identifier corresponds to an available record. It does not establish that the associated statement is supported. Likewise, the number of observations, recommendations, or citations in a report does not necessarily indicate investigative completeness.
+
+The researcher-authored evidence boundaries provide a consistent basis for constructing the development cases. However, these boundaries were not independently reviewed. It remains possible that a case contains unintended interpretive cues, ambiguous relationships, or alternative explanations not fully considered during construction.
+
+The automated semantic assessments also cannot substitute for independently established factual judgments. Agreement among evaluators, including agreement with the researcher's expectations, does not establish correctness.
+
+\subsection{Statistical and Analytical Limitations}
+
+The experimental samples contain relatively few distinct investigation cases. Multiple prompting conditions were evaluated within the same cases, and the supplementary services repeatedly assessed the same accepted reports.
+
+Individual citation occurrences and evaluator ratings are therefore dependent on their associated reports, cases, services, and evaluation sessions. Treating these observations as independent samples would overstate the amount of information available.
+
+The response-validation failures introduced additional selection effects. Judgments were not equally available across services, evidence states, or evaluation stages. Comparisons based on accepted responses may therefore reflect differences in analytical coverage as well as differences in the returned classifications. Furthermore, semantic assessments were restricted to reports that passed strict generation validation.
+
+The missing-label sensitivity analysis addresses one aspect of this problem by examining the possible classifications of unavailable judgments. It does not address uncertainty concerning the correctness of available classifications, nor does it establish population-level confidence intervals.
+
+\subsection{Supplementary Evaluation Limitations}
+
+The use of five consumer AI services provides a broader descriptive assessment than relying on one automated evaluator. However, the services do not necessarily represent five independently developed model families. Their underlying configurations, routing behavior, and potential relationships could not be independently verified.
+
+The decision to evaluate six assignments within each conversation also introduces possible contextual dependence. An evaluator may recognize similarities between cases or reports presented within the same session.
+
+Additionally, incomplete-evidence assignments preceded complete-evidence assignments, and evidence-only assessments preceded report assessments. Potential order effects cannot be separated from evidence-state and evaluation-stage differences.
+
+The absence of completed independent expert adjudication remains the most important limitation of the supplementary study. The automated classifications provide observations about evaluator behavior, but they do not resolve the original independently adjudicated research endpoint.
+
+\subsection{Retrospective Recovery Limitations}
+
+The recovery rules were developed after the original evaluation results became available. Although the rules were documented and frozen before producing expanded semantic results, the analysis remains retrospective.
+
+Some recovered report-field references also lost specificity when individual unknowns were mapped to the corresponding collection-level pointer. Endpoint-only recovery retained particular classifications without establishing complete response-contract validity or verified target-field linkage.
+
+Recovery increased the availability of Stage B assessments but did not recover any additional Stage A judgments. Consequently, several paired evidence-sufficiency measurements remained undefined even after the expanded analysis.
+
+\subsection{External Validity}
+
+The generated investigation reports originated from a single small language model operating on fictional evidence collections. The experimental environment did not include production security infrastructure, continuously evolving threat activity, or the broader organizational context available to practicing security analysts.
+
+The observed failure patterns may motivate further investigation in those environments, but their prevalence and consequences cannot be inferred from the present sample.
+
+EvidenceBound should therefore be understood as an exploratory study of evidence grounding and evaluation reliability rather than a comprehensive assessment of AI capabilities in operational cybersecurity.

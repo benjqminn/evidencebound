@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="386" viewBox="0 0 900 386" role="img" aria-labelledby="title">
+<title id="title">Report acceptance and post hoc composite success</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="39" font-size="23" text-anchor="start" fill="#162431" font-weight="700">Report acceptance and post hoc composite success</text>
+<text x="28" y="68" font-size="14" text-anchor="start" fill="#4c6170">Scheduled calls across both namespace missions</text>
+<rect x="28" y="87" width="11.00" height="11" fill="#0f766e"/>
+<text x="46" y="97" font-size="13" text-anchor="start" fill="#162431">Pass</text>
+<rect x="131" y="87" width="11.00" height="11" fill="#93691c"/>
+<text x="149" y="97" font-size="13" text-anchor="start" fill="#162431">Invalid reference</text>
+<rect x="318" y="87" width="11.00" height="11" fill="#a34d48"/>
+<text x="336" y="97" font-size="13" text-anchor="start" fill="#162431">Strict rejection</text>
+<text x="28" y="128" font-size="15" text-anchor="start" fill="#162431" font-weight="700">Strict report acceptance</text>
+<text x="28" y="156" font-size="14" text-anchor="start" fill="#162431">Original</text>
+<rect x="163" y="141" width="563.00" height="20" fill="#0f766e"/>
+<text x="444.5" y="156" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">6</text>
+<text x="748" y="156" font-size="14" text-anchor="start" fill="#162431" font-weight="700">6/6 passed</text>
+<text x="28" y="188" font-size="14" text-anchor="start" fill="#162431">Namespaced</text>
+<rect x="163" y="173" width="281.50" height="20" fill="#0f766e"/>
+<text x="303.75" y="188" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+<rect x="444.5" y="173" width="281.50" height="20" fill="#a34d48"/>
+<text x="585.25" y="188" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+<text x="748" y="188" font-size="14" text-anchor="start" fill="#162431" font-weight="700">3/6 passed</text>
+<text x="28" y="241" font-size="15" text-anchor="start" fill="#162431" font-weight="700">Post hoc composite</text>
+<text x="28" y="269" font-size="14" text-anchor="start" fill="#162431">Original</text>
+<rect x="163" y="254" width="281.50" height="20" fill="#0f766e"/>
+<text x="303.75" y="269" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+<rect x="444.5" y="254" width="281.50" height="20" fill="#93691c"/>
+<text x="585.25" y="269" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+<text x="748" y="269" font-size="14" text-anchor="start" fill="#162431" font-weight="700">3/6 passed</text>
+<text x="28" y="301" font-size="14" text-anchor="start" fill="#162431">Namespaced</text>
+<rect x="163" y="286" width="281.50" height="20" fill="#0f766e"/>
+<text x="303.75" y="301" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+<rect x="444.5" y="286" width="281.50" height="20" fill="#a34d48"/>
+<text x="585.25" y="301" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">3</text>
+<text x="748" y="301" font-size="14" text-anchor="start" fill="#162431" font-weight="700">3/6 passed</text>
+<text x="28" y="359" font-size="13" text-anchor="start" fill="#4c6170">Composite requires strict validity, classifiable citations, and zero invalid references.</text>
+</g>
+</svg>

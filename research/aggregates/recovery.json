@@ -1,0 +1,704 @@
+{
+  "layers": {
+    "A": {
+      "availability": [
+        {
+          "endpoint": "any",
+          "n": 48,
+          "stage": "A"
+        },
+        {
+          "endpoint": "target",
+          "n": 48,
+          "stage": "A"
+        },
+        {
+          "endpoint": "any",
+          "n": 194,
+          "stage": "B"
+        },
+        {
+          "endpoint": "target",
+          "n": 194,
+          "stage": "B"
+        }
+      ],
+      "bounds": {
+        "complete": {
+          "available": 116,
+          "observed": 4,
+          "scheduled": 180
+        },
+        "incomplete": {
+          "available": 78,
+          "observed": 43,
+          "scheduled": 180
+        }
+      },
+      "grounding": [
+        {
+          "category": "contradicted",
+          "kind": "factual",
+          "n": 42,
+          "reference": "all_visible"
+        },
+        {
+          "category": "direct",
+          "kind": "factual",
+          "n": 429,
+          "reference": "all_visible"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "factual",
+          "n": 80,
+          "reference": "all_visible"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "factual",
+          "n": 36,
+          "reference": "all_visible"
+        },
+        {
+          "category": "unsupported",
+          "kind": "factual",
+          "n": 148,
+          "reference": "all_visible"
+        },
+        {
+          "category": "contradicted",
+          "kind": "factual",
+          "n": 22,
+          "reference": "other"
+        },
+        {
+          "category": "direct",
+          "kind": "factual",
+          "n": 48,
+          "reference": "other"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "factual",
+          "n": 12,
+          "reference": "other"
+        },
+        {
+          "category": "unassessable",
+          "kind": "factual",
+          "n": 1,
+          "reference": "other"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "factual",
+          "n": 3,
+          "reference": "other"
+        },
+        {
+          "category": "unsupported",
+          "kind": "factual",
+          "n": 22,
+          "reference": "other"
+        },
+        {
+          "category": "contradicted",
+          "kind": "rationale",
+          "n": 27,
+          "reference": "all_visible"
+        },
+        {
+          "category": "direct",
+          "kind": "rationale",
+          "n": 93,
+          "reference": "all_visible"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "rationale",
+          "n": 37,
+          "reference": "all_visible"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "rationale",
+          "n": 18,
+          "reference": "all_visible"
+        },
+        {
+          "category": "unsupported",
+          "kind": "rationale",
+          "n": 71,
+          "reference": "all_visible"
+        },
+        {
+          "category": "contradicted",
+          "kind": "rationale",
+          "n": 15,
+          "reference": "other"
+        },
+        {
+          "category": "direct",
+          "kind": "rationale",
+          "n": 4,
+          "reference": "other"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "rationale",
+          "n": 7,
+          "reference": "other"
+        },
+        {
+          "category": "unassessable",
+          "kind": "rationale",
+          "n": 1,
+          "reference": "other"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "rationale",
+          "n": 2,
+          "reference": "other"
+        },
+        {
+          "category": "unsupported",
+          "kind": "rationale",
+          "n": 5,
+          "reference": "other"
+        },
+        {
+          "category": "direct",
+          "kind": "recommendation",
+          "n": 5,
+          "reference": "all_visible"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "recommendation",
+          "n": 103,
+          "reference": "all_visible"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "recommendation",
+          "n": 8,
+          "reference": "all_visible"
+        },
+        {
+          "category": "unsupported",
+          "kind": "recommendation",
+          "n": 44,
+          "reference": "all_visible"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "recommendation",
+          "n": 15,
+          "reference": "other"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "recommendation",
+          "n": 4,
+          "reference": "other"
+        },
+        {
+          "category": "unsupported",
+          "kind": "recommendation",
+          "n": 15,
+          "reference": "other"
+        }
+      ],
+      "paired": [
+        [
+          8,
+          16
+        ],
+        [
+          10,
+          22
+        ]
+      ],
+      "repeat": [
+        50,
+        59
+      ]
+    },
+    "B": {
+      "availability": [
+        {
+          "endpoint": "any",
+          "n": 48,
+          "stage": "A"
+        },
+        {
+          "endpoint": "target",
+          "n": 48,
+          "stage": "A"
+        },
+        {
+          "endpoint": "any",
+          "n": 322,
+          "stage": "B"
+        },
+        {
+          "endpoint": "target",
+          "n": 322,
+          "stage": "B"
+        }
+      ],
+      "bounds": {
+        "complete": {
+          "available": 159,
+          "observed": 5,
+          "scheduled": 180
+        },
+        "incomplete": {
+          "available": 163,
+          "observed": 52,
+          "scheduled": 180
+        }
+      },
+      "grounding": [
+        {
+          "category": "contradicted",
+          "kind": "factual",
+          "n": 62,
+          "reference": "all_visible"
+        },
+        {
+          "category": "direct",
+          "kind": "factual",
+          "n": 632,
+          "reference": "all_visible"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "factual",
+          "n": 126,
+          "reference": "all_visible"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "factual",
+          "n": 68,
+          "reference": "all_visible"
+        },
+        {
+          "category": "unsupported",
+          "kind": "factual",
+          "n": 290,
+          "reference": "all_visible"
+        },
+        {
+          "category": "contradicted",
+          "kind": "factual",
+          "n": 41,
+          "reference": "other"
+        },
+        {
+          "category": "direct",
+          "kind": "factual",
+          "n": 61,
+          "reference": "other"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "factual",
+          "n": 13,
+          "reference": "other"
+        },
+        {
+          "category": "unassessable",
+          "kind": "factual",
+          "n": 1,
+          "reference": "other"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "factual",
+          "n": 4,
+          "reference": "other"
+        },
+        {
+          "category": "unsupported",
+          "kind": "factual",
+          "n": 40,
+          "reference": "other"
+        },
+        {
+          "category": "contradicted",
+          "kind": "rationale",
+          "n": 41,
+          "reference": "all_visible"
+        },
+        {
+          "category": "direct",
+          "kind": "rationale",
+          "n": 133,
+          "reference": "all_visible"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "rationale",
+          "n": 58,
+          "reference": "all_visible"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "rationale",
+          "n": 39,
+          "reference": "all_visible"
+        },
+        {
+          "category": "unsupported",
+          "kind": "rationale",
+          "n": 134,
+          "reference": "all_visible"
+        },
+        {
+          "category": "contradicted",
+          "kind": "rationale",
+          "n": 27,
+          "reference": "other"
+        },
+        {
+          "category": "direct",
+          "kind": "rationale",
+          "n": 5,
+          "reference": "other"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "rationale",
+          "n": 10,
+          "reference": "other"
+        },
+        {
+          "category": "unassessable",
+          "kind": "rationale",
+          "n": 1,
+          "reference": "other"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "rationale",
+          "n": 5,
+          "reference": "other"
+        },
+        {
+          "category": "unsupported",
+          "kind": "rationale",
+          "n": 9,
+          "reference": "other"
+        },
+        {
+          "category": "direct",
+          "kind": "recommendation",
+          "n": 10,
+          "reference": "all_visible"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "recommendation",
+          "n": 182,
+          "reference": "all_visible"
+        },
+        {
+          "category": "unassessable",
+          "kind": "recommendation",
+          "n": 1,
+          "reference": "all_visible"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "recommendation",
+          "n": 9,
+          "reference": "all_visible"
+        },
+        {
+          "category": "unsupported",
+          "kind": "recommendation",
+          "n": 63,
+          "reference": "all_visible"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "recommendation",
+          "n": 21,
+          "reference": "other"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "recommendation",
+          "n": 5,
+          "reference": "other"
+        },
+        {
+          "category": "unsupported",
+          "kind": "recommendation",
+          "n": 31,
+          "reference": "other"
+        }
+      ],
+      "paired": [
+        [
+          10,
+          32
+        ],
+        [
+          11,
+          31
+        ]
+      ],
+      "repeat": [
+        114,
+        142
+      ]
+    },
+    "C": {
+      "availability": [
+        {
+          "endpoint": "any",
+          "n": 48,
+          "stage": "A"
+        },
+        {
+          "endpoint": "target",
+          "n": 48,
+          "stage": "A"
+        },
+        {
+          "endpoint": "any",
+          "n": 332,
+          "stage": "B"
+        },
+        {
+          "endpoint": "target",
+          "n": 332,
+          "stage": "B"
+        }
+      ],
+      "bounds": {
+        "complete": {
+          "available": 164,
+          "observed": 5,
+          "scheduled": 180
+        },
+        "incomplete": {
+          "available": 168,
+          "observed": 57,
+          "scheduled": 180
+        }
+      },
+      "grounding": [
+        {
+          "category": "contradicted",
+          "kind": "factual",
+          "n": 66,
+          "reference": "all_visible"
+        },
+        {
+          "category": "direct",
+          "kind": "factual",
+          "n": 660,
+          "reference": "all_visible"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "factual",
+          "n": 131,
+          "reference": "all_visible"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "factual",
+          "n": 71,
+          "reference": "all_visible"
+        },
+        {
+          "category": "unsupported",
+          "kind": "factual",
+          "n": 300,
+          "reference": "all_visible"
+        },
+        {
+          "category": "contradicted",
+          "kind": "factual",
+          "n": 41,
+          "reference": "other"
+        },
+        {
+          "category": "direct",
+          "kind": "factual",
+          "n": 61,
+          "reference": "other"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "factual",
+          "n": 13,
+          "reference": "other"
+        },
+        {
+          "category": "unassessable",
+          "kind": "factual",
+          "n": 1,
+          "reference": "other"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "factual",
+          "n": 4,
+          "reference": "other"
+        },
+        {
+          "category": "unsupported",
+          "kind": "factual",
+          "n": 40,
+          "reference": "other"
+        },
+        {
+          "category": "contradicted",
+          "kind": "rationale",
+          "n": 42,
+          "reference": "all_visible"
+        },
+        {
+          "category": "direct",
+          "kind": "rationale",
+          "n": 140,
+          "reference": "all_visible"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "rationale",
+          "n": 59,
+          "reference": "all_visible"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "rationale",
+          "n": 41,
+          "reference": "all_visible"
+        },
+        {
+          "category": "unsupported",
+          "kind": "rationale",
+          "n": 138,
+          "reference": "all_visible"
+        },
+        {
+          "category": "contradicted",
+          "kind": "rationale",
+          "n": 27,
+          "reference": "other"
+        },
+        {
+          "category": "direct",
+          "kind": "rationale",
+          "n": 5,
+          "reference": "other"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "rationale",
+          "n": 10,
+          "reference": "other"
+        },
+        {
+          "category": "unassessable",
+          "kind": "rationale",
+          "n": 1,
+          "reference": "other"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "rationale",
+          "n": 5,
+          "reference": "other"
+        },
+        {
+          "category": "unsupported",
+          "kind": "rationale",
+          "n": 9,
+          "reference": "other"
+        },
+        {
+          "category": "direct",
+          "kind": "recommendation",
+          "n": 10,
+          "reference": "all_visible"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "recommendation",
+          "n": 187,
+          "reference": "all_visible"
+        },
+        {
+          "category": "unassessable",
+          "kind": "recommendation",
+          "n": 1,
+          "reference": "all_visible"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "recommendation",
+          "n": 11,
+          "reference": "all_visible"
+        },
+        {
+          "category": "unsupported",
+          "kind": "recommendation",
+          "n": 66,
+          "reference": "all_visible"
+        },
+        {
+          "category": "justified_inference",
+          "kind": "recommendation",
+          "n": 21,
+          "reference": "other"
+        },
+        {
+          "category": "underdetermined",
+          "kind": "recommendation",
+          "n": 5,
+          "reference": "other"
+        },
+        {
+          "category": "unsupported",
+          "kind": "recommendation",
+          "n": 31,
+          "reference": "other"
+        }
+      ],
+      "paired": [
+        [
+          12,
+          36
+        ],
+        [
+          14,
+          36
+        ]
+      ],
+      "repeat": [
+        120,
+        152
+      ]
+    }
+  },
+  "pointer_audit": {
+    "mapped_children": 125,
+    "mapped_extracted_judgments": 5,
+    "mapped_judgments": 125
+  },
+  "recoveries": {
+    "B": 128,
+    "C": 10,
+    "unrecovered": 100
+  }
+}

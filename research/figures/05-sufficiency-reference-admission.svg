@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="310" viewBox="0 0 900 310" role="img" aria-labelledby="title">
+<title id="title">Exact visible references and strict acceptance</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="39" font-size="23" text-anchor="start" fill="#162431" font-weight="700">Exact visible references and strict acceptance</text>
+<text x="28" y="79" font-size="17" text-anchor="start" fill="#162431" font-weight="700">Visible-ID share</text>
+<text x="28" y="102" font-size="13" text-anchor="start" fill="#4c6170">All emitted occurrences in accepted reports</text>
+<text x="28" y="141" font-size="14" text-anchor="start" fill="#162431">Citation instruction</text>
+<rect x="28" y="149" width="245.00" height="16" fill="#e0e8ed"/>
+<rect x="28" y="149" width="245.00" height="16" fill="#204a77"/>
+<text x="286" y="163" font-size="14" text-anchor="start" fill="#162431">256/256 (100.0%)</text>
+<text x="28" y="213" font-size="14" text-anchor="start" fill="#162431">Without citation instruction</text>
+<rect x="28" y="221" width="245.00" height="16" fill="#e0e8ed"/>
+<rect x="28" y="221" width="226.85" height="16" fill="#0f766e"/>
+<text x="286" y="235" font-size="14" text-anchor="start" fill="#162431">225/243 (92.6%)</text>
+<text x="474" y="79" font-size="17" text-anchor="start" fill="#162431" font-weight="700">Strict acceptance</text>
+<text x="474" y="102" font-size="13" text-anchor="start" fill="#4c6170">All scheduled attempts</text>
+<text x="474" y="141" font-size="14" text-anchor="start" fill="#162431">Citation instruction</text>
+<rect x="474" y="149" width="245.00" height="16" fill="#e0e8ed"/>
+<rect x="474" y="149" width="173.54" height="16" fill="#204a77"/>
+<text x="732" y="163" font-size="14" text-anchor="start" fill="#162431">17/24 (70.8%)</text>
+<text x="474" y="213" font-size="14" text-anchor="start" fill="#162431">Without citation instruction</text>
+<rect x="474" y="221" width="245.00" height="16" fill="#e0e8ed"/>
+<rect x="474" y="221" width="193.96" height="16" fill="#0f766e"/>
+<text x="732" y="235" font-size="14" text-anchor="start" fill="#162431">19/24 (79.2%)</text>
+<text x="28" y="278" font-size="13" text-anchor="start" fill="#4c6170">Reference counts cluster within reports. Both panels reuse the same scheduled cases.</text>
+</g>
+</svg>

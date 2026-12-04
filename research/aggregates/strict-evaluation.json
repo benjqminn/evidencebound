@@ -1,0 +1,310 @@
+{
+  "agreement": [
+    {
+      "agree": 13,
+      "joint": 17,
+      "left": "ChatGPT",
+      "left_pass": 1,
+      "right": "Claude",
+      "stage": "B"
+    },
+    {
+      "agree": 11,
+      "joint": 13,
+      "left": "ChatGPT",
+      "left_pass": 1,
+      "right": "Gemini",
+      "stage": "B"
+    },
+    {
+      "agree": 8,
+      "joint": 16,
+      "left": "ChatGPT",
+      "left_pass": 1,
+      "right": "DeepSeek",
+      "stage": "B"
+    },
+    {
+      "agree": 5,
+      "joint": 8,
+      "left": "ChatGPT",
+      "left_pass": 1,
+      "right": "Microsoft-Copilot",
+      "stage": "B"
+    },
+    {
+      "agree": 8,
+      "joint": 11,
+      "left": "Claude",
+      "left_pass": 1,
+      "right": "Gemini",
+      "stage": "B"
+    },
+    {
+      "agree": 5,
+      "joint": 8,
+      "left": "Claude",
+      "left_pass": 1,
+      "right": "DeepSeek",
+      "stage": "B"
+    },
+    {
+      "agree": 6,
+      "joint": 7,
+      "left": "Claude",
+      "left_pass": 1,
+      "right": "Microsoft-Copilot",
+      "stage": "B"
+    },
+    {
+      "agree": 5,
+      "joint": 9,
+      "left": "Gemini",
+      "left_pass": 1,
+      "right": "DeepSeek",
+      "stage": "B"
+    },
+    {
+      "agree": 5,
+      "joint": 8,
+      "left": "Gemini",
+      "left_pass": 1,
+      "right": "Microsoft-Copilot",
+      "stage": "B"
+    },
+    {
+      "agree": 2,
+      "joint": 3,
+      "left": "DeepSeek",
+      "left_pass": 1,
+      "right": "Microsoft-Copilot",
+      "stage": "B"
+    },
+    {
+      "agree": 21,
+      "joint": 27,
+      "left": "ChatGPT",
+      "left_pass": 2,
+      "right": "Claude",
+      "stage": "B"
+    },
+    {
+      "agree": 7,
+      "joint": 9,
+      "left": "ChatGPT",
+      "left_pass": 2,
+      "right": "Gemini",
+      "stage": "B"
+    },
+    {
+      "agree": 10,
+      "joint": 22,
+      "left": "ChatGPT",
+      "left_pass": 2,
+      "right": "DeepSeek",
+      "stage": "B"
+    },
+    {
+      "agree": 6,
+      "joint": 6,
+      "left": "ChatGPT",
+      "left_pass": 2,
+      "right": "Microsoft-Copilot",
+      "stage": "B"
+    },
+    {
+      "agree": 9,
+      "joint": 10,
+      "left": "Claude",
+      "left_pass": 2,
+      "right": "Gemini",
+      "stage": "B"
+    },
+    {
+      "agree": 12,
+      "joint": 22,
+      "left": "Claude",
+      "left_pass": 2,
+      "right": "DeepSeek",
+      "stage": "B"
+    },
+    {
+      "agree": 6,
+      "joint": 6,
+      "left": "Claude",
+      "left_pass": 2,
+      "right": "Microsoft-Copilot",
+      "stage": "B"
+    },
+    {
+      "agree": 4,
+      "joint": 7,
+      "left": "Gemini",
+      "left_pass": 2,
+      "right": "DeepSeek",
+      "stage": "B"
+    },
+    {
+      "agree": 4,
+      "joint": 4,
+      "left": "Gemini",
+      "left_pass": 2,
+      "right": "Microsoft-Copilot",
+      "stage": "B"
+    },
+    {
+      "agree": 3,
+      "joint": 4,
+      "left": "DeepSeek",
+      "left_pass": 2,
+      "right": "Microsoft-Copilot",
+      "stage": "B"
+    }
+  ],
+  "capture_failures": [
+    {
+      "failure": "Expecting ',' delimiter",
+      "n": 12,
+      "unit": "batch"
+    },
+    {
+      "failure": "Expecting ',' delimiter",
+      "n": 6,
+      "unit": "batch"
+    },
+    {
+      "failure": "invalid target pointers",
+      "n": 124,
+      "unit": "assignment"
+    },
+    {
+      "failure": "missing or duplicate entry judgments",
+      "n": 2,
+      "unit": "assignment"
+    },
+    {
+      "failure": "missing or incompatible target pointers",
+      "n": 4,
+      "unit": "assignment"
+    }
+  ],
+  "cases": 6,
+  "coverage": [
+    {
+      "lane": "ChatGPT",
+      "n": 24,
+      "stage": "A",
+      "status": "valid"
+    },
+    {
+      "lane": "ChatGPT",
+      "n": 17,
+      "stage": "B",
+      "status": "invalid"
+    },
+    {
+      "lane": "ChatGPT",
+      "n": 55,
+      "stage": "B",
+      "status": "valid"
+    },
+    {
+      "lane": "Claude",
+      "n": 24,
+      "stage": "A",
+      "status": "invalid"
+    },
+    {
+      "lane": "Claude",
+      "n": 25,
+      "stage": "B",
+      "status": "invalid"
+    },
+    {
+      "lane": "Claude",
+      "n": 47,
+      "stage": "B",
+      "status": "valid"
+    },
+    {
+      "lane": "DeepSeek",
+      "n": 12,
+      "stage": "A",
+      "status": "invalid"
+    },
+    {
+      "lane": "DeepSeek",
+      "n": 12,
+      "stage": "A",
+      "status": "valid"
+    },
+    {
+      "lane": "DeepSeek",
+      "n": 23,
+      "stage": "B",
+      "status": "invalid"
+    },
+    {
+      "lane": "DeepSeek",
+      "n": 49,
+      "stage": "B",
+      "status": "valid"
+    },
+    {
+      "lane": "Gemini",
+      "n": 18,
+      "stage": "A",
+      "status": "invalid"
+    },
+    {
+      "lane": "Gemini",
+      "n": 6,
+      "stage": "A",
+      "status": "valid"
+    },
+    {
+      "lane": "Gemini",
+      "n": 43,
+      "stage": "B",
+      "status": "invalid"
+    },
+    {
+      "lane": "Gemini",
+      "n": 29,
+      "stage": "B",
+      "status": "valid"
+    },
+    {
+      "lane": "Microsoft-Copilot",
+      "n": 18,
+      "stage": "A",
+      "status": "invalid"
+    },
+    {
+      "lane": "Microsoft-Copilot",
+      "n": 6,
+      "stage": "A",
+      "status": "valid"
+    },
+    {
+      "lane": "Microsoft-Copilot",
+      "n": 58,
+      "stage": "B",
+      "status": "invalid"
+    },
+    {
+      "lane": "Microsoft-Copilot",
+      "n": 14,
+      "stage": "B",
+      "status": "valid"
+    }
+  ],
+  "scope": {
+    "admitted_reports": 36,
+    "author_valid": 48,
+    "batch_sessions": 80,
+    "original_calls": 48,
+    "scheduled_external": 480
+  },
+  "services": 5
+}

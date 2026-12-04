@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="349" viewBox="0 0 900 349" role="img" aria-labelledby="title">
+<title id="title">Nonexistent source IDs in archived development reports</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="39" font-size="23" text-anchor="start" fill="#162431" font-weight="700">Nonexistent source IDs in archived development reports</text>
+<text x="28" y="68" font-size="14" text-anchor="start" fill="#4c6170">Nonexistent / classifiable citation occurrences in strictly accepted reports</text>
+<line x1="130" y1="94" x2="130" y2="270" stroke="#d9e1e6"/>
+<text x="130" y="293" font-size="12" text-anchor="middle" fill="#4c6170">0%</text>
+<line x1="273" y1="94" x2="273" y2="270" stroke="#d9e1e6"/>
+<text x="273" y="293" font-size="12" text-anchor="middle" fill="#4c6170">25%</text>
+<line x1="416" y1="94" x2="416" y2="270" stroke="#d9e1e6"/>
+<text x="416" y="293" font-size="12" text-anchor="middle" fill="#4c6170">50%</text>
+<line x1="559" y1="94" x2="559" y2="270" stroke="#d9e1e6"/>
+<text x="559" y="293" font-size="12" text-anchor="middle" fill="#4c6170">75%</text>
+<line x1="702" y1="94" x2="702" y2="270" stroke="#d9e1e6"/>
+<text x="702" y="293" font-size="12" text-anchor="middle" fill="#4c6170">100%</text>
+<text x="28" y="124" font-size="15" text-anchor="start" fill="#162431" font-weight="700">d14</text>
+<rect x="130" y="110" width="271.70" height="19" fill="#204a77"/>
+<text x="730" y="124" font-size="15" text-anchor="start" fill="#162431">19/40 (47.5%)</text>
+<text x="28" y="166" font-size="15" text-anchor="start" fill="#162431" font-weight="700">d15</text>
+<text x="730" y="166" font-size="15" text-anchor="start" fill="#162431">0/65 (0.0%)</text>
+<text x="28" y="208" font-size="15" text-anchor="start" fill="#162431" font-weight="700">d16</text>
+<rect x="130" y="194" width="406.42" height="19" fill="#204a77"/>
+<text x="730" y="208" font-size="15" text-anchor="start" fill="#162431">27/38 (71.1%)</text>
+<text x="28" y="250" font-size="15" text-anchor="start" fill="#162431" font-weight="700">d18</text>
+<text x="730" y="250" font-size="15" text-anchor="start" fill="#162431">0/82 (0.0%)</text>
+<text x="28" y="324" font-size="13" text-anchor="start" fill="#4c6170">All cases: 46/225 occurrences across 14 accepted reports.</text>
+</g>
+</svg>

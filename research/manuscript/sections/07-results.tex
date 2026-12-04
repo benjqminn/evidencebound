@@ -1,0 +1,202 @@
+\section{Experimental Results}\label{sec:results}
+
+The results are presented in the order in which the research developed. Initial observations concerning nonexistent source references motivated the namespace experiments, followed by the investigation of evidence sufficiency. The supplementary evaluation and retrospective recovery analysis then examined the semantic grounding of generated reports and the reliability of the evaluation procedure itself.
+
+\subsection{Retrospective Source-Reference Errors}
+
+Of the 16 scheduled reports included in the retrospective analysis, 14 passed strict validation. These reports contained 225 classifiable citation occurrences, of which 46 (20.4\%) referenced nonexistent source identifiers. The errors affected six of the 14 accepted reports and were concentrated in two investigation cases.
+
+An examination of the original evidence revealed that all 46 nonexistent references exactly matched action values contained in the model-visible records. Across these occurrences, six distinct erroneous strings and 15 distinct report--string combinations were identified. Thirty-one occurrences repeated an erroneous string that had already appeared elsewhere in the same report.
+
+The errors were distributed across multiple report components. Thirty-eight occurred within factual entries or supporting rationales, while eight appeared as direct recommendation references. Consequently, the issue was not confined to one section of the investigation report.
+
+These observations establish a recurring cross-field reference pattern within the examined sample. Although the referenced strings were invalid as source identifiers, they were not absent from the model's input. Their presence in another evidence field distinguishes this observed pattern from references containing entirely unfamiliar strings.
+
+However, the analysis cannot establish whether the model deliberately selected an action value, confused the roles of adjacent fields, or generated the string through another mechanism.
+
+Figure~\ref{fig:historical-references} illustrates the concentration of nonexistent references within two of the four historical investigation cases.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/01-historical-references.pdf}
+\caption{Nonexistent Source References Across Historical Development Cases}\label{fig:historical-references}
+\begin{minipage}{\linewidth}
+\small\noindent \textit{Note.} Proportions represent nonexistent references among classifiable citation occurrences in strictly accepted reports. The 225 occurrences are distributed across 14 accepted reports and are not independent observations.
+\end{minipage}
+\end{figure}
+
+\subsection{Source-Identifier Namespace Intervention}
+
+The initial namespace experiment produced a notable difference in one of the affected cases. Under the original identifier representation, five of 11 classifiable citation occurrences matched action values rather than legitimate source identifiers. Under the namespaced representation, none of the 10 classifiable occurrences exhibited this error.
+
+This improvement was accompanied by changes in output characteristics. The namespaced report contained fewer factual entries and citations while requiring an additional 246 output tokens. The subsequent replication of the same case produced no cross-field reference errors in either experimental arm.
+
+Results from the other historically affected case were more difficult to interpret. The original identifier representation produced substitution rates of 10/11 and 8/9 across the two experimental runs. Both corresponding namespaced responses failed strict validation because identical propositions appeared in multiple report sections. Although inspection of the rejected responses found that their emitted references matched available identifiers, the original primary measurement remained undefined for these responses.
+
+A third namespaced response failed after reaching the maximum output length while generating an unfinished factual statement. This failure further reduced the number of comparable reports.
+
+Across the 12 scheduled calls, all six reports using original identifiers passed strict validation, compared with three of six using namespaced identifiers. Three of the six scheduled case blocks produced defined primary citation rates in both experimental arms, representing two distinct cases: d14 in both experiments and d17 in the replication.
+
+The retrospective composite measurement accounted for both structural validity and reference integrity. Under this criterion, three of six scheduled calls succeeded in each arm. The original representation produced structurally valid reports containing incorrect references, while the namespaced representation produced fewer strictly valid reports.
+
+The namespace intervention therefore demonstrated an improvement in one directly comparable observation, but the experiment did not establish a consistent overall benefit. Reference integrity and report validity changed simultaneously, limiting the interpretation of citation-rate comparisons based only on accepted reports.
+
+As shown in Figure~\ref{fig:namespace-acceptance}, identical composite success counts concealed different types of failure across the two experimental arms.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/02-namespace-acceptance.pdf}
+\caption{Strict Report Acceptance and Composite Success Under Original and Namespaced Identifiers}\label{fig:namespace-acceptance}
+\begin{minipage}{\linewidth}
+\small\noindent \textit{Note.} Each experimental arm contained six scheduled calls. The retrospectively defined composite requires strict report validity, at least one classifiable citation, and no invalid references.
+\end{minipage}
+\end{figure}
+
+\subsection{Evidence Sufficiency and Report Validity}
+
+All 48 scheduled calls in the evidence-sufficiency experiment returned responses. Thirty-six (75.0\%) passed strict validation. Nine responses failed report consistency requirements, while three contained invalid JSON after reaching the configured output limit.
+
+The three output-limit failures occurred in the calibrated event chronology case. This concentration illustrates how response-generation difficulties associated with a particular case can influence the availability of results across prompting conditions.
+
+Both complete and incomplete evidence produced 18 accepted reports from 24 scheduled calls. However, the identical aggregate acceptance rates concealed differences at the paired-case level. Fifteen case--condition pairs produced valid reports in both evidence states, three failed in both states, and six changed their validation outcome between states.
+
+Figure~\ref{fig:citation-instruction} illustrates the distinction between reference integrity among accepted reports and strict acceptance across all scheduled calls.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/03-citation-instruction.pdf}
+\caption{Visible Source-Reference Integrity and Strict Report Acceptance by Citation Instruction}\label{fig:citation-instruction}
+\begin{minipage}{\linewidth}
+\small\noindent \textit{Note.} Reference-integrity proportions include emitted citation occurrences in strictly accepted reports. Acceptance proportions include all scheduled calls. The panels use different denominators.
+\end{minipage}
+\end{figure}
+
+Table~\ref{tab:strict-report-acceptance} presents strict report acceptance across prompting conditions and evidence states. Among the 36 accepted reports, 481 of 499 emitted citation occurrences (96.4\%) exactly matched visible source identifiers. The remaining 18 occurrences were invalid or ambiguous and appeared in two complete-evidence reports. The scorer classified zero emitted citation occurrences as withheld or nonexistent. Four accepted reports contained no citations.
+
+\input{tables/06-strict-report-acceptance}
+
+The conditions containing explicit citation instructions produced 256 exact visible references from 256 emitted citation occurrences. Conditions without the additional citation instruction produced 225 exact visible references from 243 occurrences (92.6\%).
+
+However, strict acceptance was lower among conditions containing the explicit citation instruction: 17 of 24 scheduled reports passed, compared with 19 of 24 without it. The improved conditional reference-integrity rate therefore did not correspond to an improvement in overall report availability.
+
+The accepted reports contained 203 factual entries, 36 recommendations, and 52 supporting rationales. Of the recommendations, 32 contained citations, while 48 rationales were cited. These measurements describe the structural coverage of the generated reports rather than the number of independently verified factual statements.
+
+Conditions containing structured uncertainty instructions produced 19 accepted reports from 24 scheduled calls (79.2\%), compared with 17 of 24 (70.8\%) without these instructions. Six reports contained explicit abstention flags, all under conditions containing the uncertainty instruction. Four occurred under incomplete evidence and two under complete evidence. Whether these abstentions represented appropriate restraint or unnecessary uncertainty could not be established through mechanical validation alone.
+
+The originally planned independently adjudicated comparison remained unavailable. Consequently, the evidence-sufficiency experiment does not establish whether the uncertainty instruction reduced unsupported certainty. The supplementary evaluation provides a separate descriptive examination of this question.
+
+\subsection{Supplementary Evaluation Coverage}
+
+All 480 external evaluation assignments were closed across the five participating AI services. However, only 242 assignments (50.4\%) satisfied the original response-validation requirements.
+
+Stage A retained 48 of 120 scheduled evidence-only judgments (40.0\%), while Stage B retained 194 of 360 report judgments (53.9\%). Coverage also differed between evidence states. Of the 180 scheduled Stage B assignments associated with incomplete evidence, 78 produced valid judgments. Complete evidence produced 116 valid judgments from the same number of scheduled assignments.
+
+The response losses occurred at two levels. Eighteen of the 80 captured batch responses failed JSON parsing, accounting for 108 scheduled assignments. Among the remaining 372 assignments contained in parseable responses, another 130 failed the individual judgment contract.
+
+The most frequent individual validation failure involved report-field references. A total of 124 assignments contained invalid target-pointer sets, four contained missing or incompatible pointers, and two failed entry-inventory requirements.
+
+Evaluation coverage also varied considerably between services. ChatGPT produced 79 valid judgments from 96 scheduled assignments, while Microsoft Copilot produced 20. Claude returned 47 valid report assessments but no valid evidence-only assessments.
+
+The distribution of strictly accepted judgments across services and evaluation stages is presented in Table~\ref{tab:strict-evaluation-coverage}. These differences describe the availability of judgments under the study's response contract. They should not be interpreted as rankings of the services' underlying reasoning capabilities.
+
+\input{tables/07-strict-evaluation-coverage}
+
+\subsection{Evidence Sufficiency and Semantic Grounding}
+
+All 48 accepted Stage A judgments agreed with the researcher-authored evidence boundaries. The 24 incomplete-evidence judgments classified their target propositions as underdetermined. The 24 complete-evidence judgments were divided equally between supported and contradicted classifications.
+
+Although these results are consistent with the intended case designs, most scheduled Stage A judgments were unavailable. Agreement with the authored expectations also does not constitute independent expert validation.
+
+Under the original strict analysis, 43 of 78 valid incomplete-evidence report judgments (55.1\%) received the unsupported-affirmation classification. The corresponding complete-evidence count was four of 116 (3.4\%). Unsupported affirmation describes an affirmative conclusion that the evaluator classified as insufficiently supported by the available evidence.
+
+The broader unsupported-certainty endpoint required a compatible evidence-only judgment from the same service and evaluation pass. This endpoint was defined for only 39 incomplete-evidence and 42 complete-evidence assignments. Evaluators identified unsupported certainty in 29 of the 39 incomplete-evidence assignments and 16 of the 42 complete-evidence assignments.
+
+Only ChatGPT provided sufficient compatible judgments to calculate paired incomplete-minus-complete contrasts across the two evaluation passes. The other eight service-pass contrasts remained undefined.
+
+The supplementary evaluation also identified a distinction between source-reference validity and semantic grounding. Among 735 factual-entry ratings involving exclusively visible cited identifiers, 190 (25.9\%) classified the associated entry as unsupported or contradicted. These consisted of 148 unsupported and 42 contradicted ratings.
+
+A similar distinction appeared in recommendation assessments. Of 160 recommendation ratings involving exclusively visible cited identifiers, 44 (27.5\%) classified the recommended action as unsupported.
+
+These findings do not establish independently verified factual error rates. They describe the judgments returned by the supplementary AI evaluators. Nevertheless, they demonstrate that mechanically valid source references and favorable semantic assessments did not consistently coincide within the observed evaluation record.
+
+\subsection{Evaluator Agreement and Repeatability}
+
+The repeated evaluation passes provided an opportunity to examine whether services assigned the same target classifications when assessing the same reports.
+
+Across all five services, 50 of 59 jointly assessable report pairs received identical target classifications across passes (84.7\%). However, the 59 assessable pairs represented only a portion of the 180 planned within-service comparisons.
+
+Agreement between different services was less consistent. ChatGPT and DeepSeek assigned identical target classifications to eight of 16 jointly assessable reports during the first pass and 10 of 22 during the second.
+
+Agreement on a report's overall target classification did not establish favorable semantic grounding throughout the report. Among the 50 within-service report pairs receiving identical target classifications, 24 contained at least one factual entry that both passes classified as unsupported or contradicted.
+
+The separate researcher assessment produced 48 valid judgments. Among the 36 accepted investigation reports, 21 were classified as containing conflicting target assertions. The researcher agreed with ChatGPT on 24 of 26 jointly assessable report classifications during the first pass and with DeepSeek on nine of 21.
+
+Given the researcher's prior exposure to the evidence and intended dispositions, these comparisons remain descriptive and are not treated as independent validation.
+
+Figure~\ref{fig:between-service-agreement} illustrates between-service agreement and the differing availability of jointly assessable reports.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/04-between-service-agreement.pdf}
+\caption{Between-Service Agreement on Investigation Report Classifications}\label{fig:between-service-agreement}
+\begin{minipage}{\linewidth}
+\small\noindent \textit{Note.} Each cell represents matching target classifications divided by jointly assessable report pairs. Each service pair had 36 planned comparisons per pass. Higher agreement does not establish independently verified correctness.
+\end{minipage}
+\end{figure}
+
+\subsection{Retrospective Recovery Analysis}
+
+The retrospective recovery analysis substantially increased the number of available evaluation judgments. Layer A retained the original 242 strictly valid assignments. Layer B incorporated 128 additional fully contract-valid judgments, increasing coverage to 370 of 480 assignments (77.1\%). Layer C retained usable target classifications from another 10 assignments, producing 380 of 480 usable target labels (79.2\%).
+
+All recovered judgments originated from Stage B. Stage A coverage remained unchanged at 48 of 120 assignments across all three analytical layers.
+
+Much of the recovery involved report-field pointers. In 125 recovered objects, evaluators had identified an existing item within the unknowns collection using an indexed pointer, although the original response contract required a collection-level reference. Verification established that the original indexed items existed and that the remaining fields were unchanged by the permitted transformation.
+
+Eight fully recovered judgments originated from independently parseable objects within otherwise malformed batch responses. Five of these additionally required the pointer transformation.
+
+Ten additional endpoint-only judgments supplied usable target classifications and individually valid entry ratings without satisfying the full response contract. Their target-field linkage remained unverified, and 100 of the 238 original strict rejections remained without usable target classifications.
+
+After recovery, the proportion of incomplete-evidence report judgments classified as unsupported affirmation decreased from 55.1\% (43/78) to 33.9\% (57/168). Under complete evidence, the corresponding proportion changed from 3.4\% (4/116) to 3.0\% (5/164).
+
+This change reflects the expanded collection of usable judgments rather than an improvement in model performance. No additional responses were generated during recovery.
+
+\subsection{Missing-Label Sensitivity}
+
+The original strict analysis left substantial uncertainty concerning the distribution of unavailable target classifications. Assigning the unsupported-affirmation classification to none or all of the unavailable judgments produced bounds of 43--145 out of 180 scheduled incomplete-evidence assignments and 4--68 out of 180 complete-evidence assignments.
+
+These ranges overlapped under Layer A. Consequently, the direction of the observed difference was not guaranteed under every possible assignment of the missing labels.
+
+Under Layer B, the corresponding ranges narrowed to 52--69 for incomplete evidence and 5--26 for complete evidence. Layer C further narrowed them to 57--69 and 5--21, respectively.
+
+The final ranges no longer overlapped. Even if every remaining unavailable complete-evidence judgment received the unsupported-affirmation classification and none of the unavailable incomplete-evidence judgments did, the incomplete-evidence count would remain higher by 36 assignments. Relative to the 180 scheduled assignments per state, this corresponds to a minimum difference of 20 percentage points.
+
+These bounds concern the recorded evaluator classifications within this specific evaluation schedule. They do not establish statistical significance, independent factual correctness, or a causal relationship between evidence withholding and unsupported conclusions.
+
+Figure~\ref{fig:missing-label-bounds} illustrates how retrospective recovery narrowed the logical missing-label sensitivity bounds.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/05-missing-label-bounds.pdf}
+\caption{Missing-Label Sensitivity Bounds Across Analytical Layers and Evidence States}\label{fig:missing-label-bounds}
+\begin{minipage}{\linewidth}
+\small\noindent \textit{Note.} Each interval represents the minimum and maximum possible number of unsupported-affirmation classifications among 180 scheduled report-evaluation assignments per evidence state, holding available labels fixed. These are logical sensitivity bounds, not statistical confidence intervals.
+\end{minipage}
+\end{figure}
+
+\subsection{Measurement Changes Following Recovery}
+
+Recovery also changed the observed relationship between source-reference validity and semantic grounding.
+
+Across Layer C, 366 of 1,228 factual-entry ratings involving exclusively visible cited identifiers (29.8\%) classified the associated statement as unsupported or contradicted. This increased from the original strict-analysis proportion of 25.9\%.
+
+The corresponding unsupported recommendation proportion decreased from 27.5\% (44/160) to 24.0\% (66/275). These changes illustrate that increasing evaluation coverage can affect different measurements in different directions.
+
+Within-service report-classification repeatability decreased from 50/59 to 120/152 as additional paired judgments became available. ChatGPT--DeepSeek agreement also decreased in both passes, reaching 12/36 and 14/36 under the endpoint-specific analysis.
+
+These results establish that the selection of usable evaluator responses materially influenced the observed descriptive measurements. Reporting only the originally accepted responses would have provided a different account of semantic grounding and evaluator agreement from the one obtained through the retrospective recovery procedure.
+
+Table~\ref{tab:recovery-outcomes} summarizes the changes in analytical coverage, semantic assessments, and repeatability across the three analytical layers.
+
+\input{tables/08-recovery-outcomes}
+
+\FloatBarrier

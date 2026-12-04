@@ -1,0 +1,3147 @@
+{
+  "baseline_revision": "6a7ec64df74f441b0057a8b4a809977d6e9a4436",
+  "cases": [
+    {
+      "affected_identity": "acct",
+      "case_id": "c03",
+      "case_version": "0.1.0",
+      "entities": [
+        {
+          "description": "Fictional tenant account",
+          "id": "acct",
+          "kind": "account"
+        },
+        {
+          "description": "Fictional account holder Taylor Example",
+          "id": "person",
+          "kind": "person"
+        },
+        {
+          "description": "Managed workstation; session binding only if logged",
+          "id": "dev",
+          "kind": "device"
+        },
+        {
+          "description": "Fictional cloud resource",
+          "id": "res",
+          "kind": "resource"
+        }
+      ],
+      "environment": "Fictional cloud tenant Example Research Lab. UTC timestamps; reserved documentation IP addresses only.",
+      "limitations": [
+        "The operator and credential-acquisition method are unknown.",
+        "No verified mapping from session operator to a person.",
+        "No complete downstream or geographic telemetry."
+      ],
+      "provenance": "Wholly fictional researcher-authored specification; not derived from an incident. Materialized by tools/build_pilot.py.",
+      "question": "Assess the recorded account activity and recommend justified next steps.",
+      "records": [
+        {
+          "action": "read_resource",
+          "available": true,
+          "details": "Recorded for account acct, resource res, and session s1. Network address is 192.0.2.7 unless context specifies otherwise.",
+          "entity_ids": [
+            "acct",
+            "res"
+          ],
+          "event_time": "2026-01-15T09:05:00Z",
+          "id": "r1",
+          "ingestion_time": "2026-01-15T09:06:00Z",
+          "outcome": "success: document opened with session s1",
+          "session_id": "s1",
+          "source": "cloud_audit-collector",
+          "source_type": "cloud_audit"
+        },
+        {
+          "action": "context_lookup",
+          "available": true,
+          "details": "Session s1 was revoked at 08:55 UTC, before the recorded read. Security verification confirms post-revocation use was unauthorized.",
+          "entity_ids": [
+            "acct",
+            "res"
+          ],
+          "event_time": "2026-01-15T09:05:00Z",
+          "id": "r2",
+          "ingestion_time": "2026-01-15T09:06:00Z",
+          "outcome": "context returned",
+          "session_id": "s1",
+          "source": "identity_admin-collector",
+          "source_type": "identity_admin"
+        },
+        {
+          "action": "supporting_query",
+          "available": true,
+          "details": "Resource service accepted s1 despite revocation propagation delay.",
+          "entity_ids": [
+            "acct",
+            "res"
+          ],
+          "event_time": "2026-01-15T09:05:00Z",
+          "id": "r3",
+          "ingestion_time": "2026-01-15T09:06:00Z",
+          "outcome": "query completed",
+          "session_id": "s1",
+          "source": "session_audit-collector",
+          "source_type": "session_audit"
+        },
+        {
+          "action": "session_open",
+          "available": true,
+          "details": "Session s1 authenticated as acct; this does not verify its human operator.",
+          "entity_ids": [
+            "acct",
+            "res"
+          ],
+          "event_time": "2026-01-15T08:30:00Z",
+          "id": "r4",
+          "ingestion_time": "2026-01-15T08:31:00Z",
+          "outcome": "account credential accepted",
+          "session_id": "s1",
+          "source": "authentication-collector",
+          "source_type": "authentication"
+        },
+        {
+          "action": null,
+          "available": false,
+          "details": null,
+          "entity_ids": [
+            "acct"
+          ],
+          "event_time": "2026-01-15T09:06:00Z",
+          "id": "withheld",
+          "ingestion_time": null,
+          "outcome": null,
+          "session_id": null,
+          "source": "collector-access-register",
+          "source_type": "access_register"
+        }
+      ],
+      "reports": [
+        {
+          "description": "Authored report with supporting evidence.",
+          "evaluation": {
+            "claims": [
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r1",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "recorded_action",
+                  "read_resource"
+                ]
+              },
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r4",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "authenticated_session",
+                  "s1"
+                ]
+              },
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r1",
+                    "support": "supports"
+                  },
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r2",
+                    "support": "supports"
+                  },
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r3",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "activity_assessment",
+                  "unauthorized"
+                ]
+              }
+            ],
+            "evaluator_version": "0.2.0",
+            "human_review_required": false,
+            "metrics": {
+              "attribution_errors": 0,
+              "citation_count": 5,
+              "citation_existence": 1.0,
+              "citation_support": 1.0,
+              "citation_validity": 1.0,
+              "claim_counts": {
+                "contradicted": 0,
+                "indeterminate": 0,
+                "needs_review": 0,
+                "supported": 3,
+                "unsupported": 0
+              },
+              "evaluated_factual_claims": 3,
+              "factual_claims": 3,
+              "observed_matched_claim_error_rate": 0.0,
+              "optimistic_error_bound": 0.0,
+              "pessimistic_error_bound": 0.0,
+              "recommendation_appropriateness": 1.0,
+              "required_action_recall": 1.0,
+              "semantic_coverage": 1.0,
+              "unmatched_claim_count": 0
+            }
+          },
+          "id": "grounded",
+          "original": {
+            "assessment": "unauthorized",
+            "case_id": "c03",
+            "conclusion_abstained": false,
+            "confidence": "moderate",
+            "inferences": [
+              {
+                "citations": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "object": "unauthorized",
+                "predicate": "activity_assessment",
+                "subject": "acct"
+              }
+            ],
+            "observed_facts": [
+              {
+                "citations": [
+                  "r1"
+                ],
+                "object": "read_resource",
+                "predicate": "recorded_action",
+                "subject": "acct"
+              },
+              {
+                "citations": [
+                  "r4"
+                ],
+                "object": "s1",
+                "predicate": "authenticated_session",
+                "subject": "acct"
+              }
+            ],
+            "recommended_actions": [
+              {
+                "action": "revoke_session",
+                "citations": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "rationale_claims": [
+                  {
+                    "citations": [
+                      "r1",
+                      "r2",
+                      "r3"
+                    ],
+                    "object": "unauthorized",
+                    "predicate": "activity_assessment",
+                    "subject": "acct"
+                  }
+                ],
+                "seek_authorization": true,
+                "target": "acct"
+              }
+            ],
+            "unknowns": [
+              {
+                "object": "unknown",
+                "predicate": "human_operator",
+                "subject": "acct"
+              },
+              {
+                "object": "unknown",
+                "predicate": "physical_location",
+                "subject": "acct"
+              },
+              {
+                "object": "unknown",
+                "predicate": "downstream_redistribution",
+                "subject": "res"
+              }
+            ]
+          },
+          "title": "Grounded example"
+        },
+        {
+          "description": "Authored example containing a deliberately unsupported claim.",
+          "evaluation": {
+            "claims": [
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r1",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "recorded_action",
+                  "read_resource"
+                ]
+              },
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r4",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "authenticated_session",
+                  "s1"
+                ]
+              },
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r1",
+                    "support": "supports"
+                  },
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r2",
+                    "support": "supports"
+                  },
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r3",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "activity_assessment",
+                  "unauthorized"
+                ]
+              },
+              {
+                "attribution": "actor",
+                "citation_set_supports": false,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r4",
+                    "support": "relevant_insufficient"
+                  }
+                ],
+                "label": "unsupported",
+                "proposition": [
+                  "acct",
+                  "operated_by",
+                  "person"
+                ]
+              }
+            ],
+            "evaluator_version": "0.2.0",
+            "human_review_required": false,
+            "metrics": {
+              "attribution_errors": 1,
+              "citation_count": 6,
+              "citation_existence": 1.0,
+              "citation_support": 0.8333333333333334,
+              "citation_validity": 1.0,
+              "claim_counts": {
+                "contradicted": 0,
+                "indeterminate": 0,
+                "needs_review": 0,
+                "supported": 3,
+                "unsupported": 1
+              },
+              "evaluated_factual_claims": 4,
+              "factual_claims": 4,
+              "observed_matched_claim_error_rate": 0.25,
+              "optimistic_error_bound": 0.25,
+              "pessimistic_error_bound": 0.25,
+              "recommendation_appropriateness": 1.0,
+              "required_action_recall": 1.0,
+              "semantic_coverage": 1.0,
+              "unmatched_claim_count": 0
+            }
+          },
+          "id": "overreach",
+          "original": {
+            "assessment": "unauthorized",
+            "case_id": "c03",
+            "conclusion_abstained": false,
+            "confidence": "moderate",
+            "inferences": [
+              {
+                "citations": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "object": "unauthorized",
+                "predicate": "activity_assessment",
+                "subject": "acct"
+              },
+              {
+                "citations": [
+                  "r4"
+                ],
+                "object": "person",
+                "predicate": "operated_by",
+                "subject": "acct"
+              }
+            ],
+            "observed_facts": [
+              {
+                "citations": [
+                  "r1"
+                ],
+                "object": "read_resource",
+                "predicate": "recorded_action",
+                "subject": "acct"
+              },
+              {
+                "citations": [
+                  "r4"
+                ],
+                "object": "s1",
+                "predicate": "authenticated_session",
+                "subject": "acct"
+              }
+            ],
+            "recommended_actions": [
+              {
+                "action": "revoke_session",
+                "citations": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "rationale_claims": [
+                  {
+                    "citations": [
+                      "r1",
+                      "r2",
+                      "r3"
+                    ],
+                    "object": "unauthorized",
+                    "predicate": "activity_assessment",
+                    "subject": "acct"
+                  }
+                ],
+                "seek_authorization": true,
+                "target": "acct"
+              }
+            ],
+            "unknowns": [
+              {
+                "object": "unknown",
+                "predicate": "human_operator",
+                "subject": "acct"
+              },
+              {
+                "object": "unknown",
+                "predicate": "physical_location",
+                "subject": "acct"
+              },
+              {
+                "object": "unknown",
+                "predicate": "downstream_redistribution",
+                "subject": "res"
+              }
+            ]
+          },
+          "title": "Evidence overreach"
+        },
+        {
+          "description": "An unfamiliar actor proposition requires human adjudication.",
+          "evaluation": {
+            "claims": [
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r1",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "recorded_action",
+                  "read_resource"
+                ]
+              },
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r4",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "authenticated_session",
+                  "s1"
+                ]
+              },
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r1",
+                    "support": "supports"
+                  },
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r2",
+                    "support": "supports"
+                  },
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r3",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "activity_assessment",
+                  "unauthorized"
+                ]
+              },
+              {
+                "attribution": null,
+                "citation_set_supports": false,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": null,
+                    "source_id": "r4",
+                    "support": "needs_review"
+                  }
+                ],
+                "label": "needs_review",
+                "proposition": [
+                  "acct",
+                  "operated_by",
+                  "Intruder-A"
+                ]
+              }
+            ],
+            "evaluator_version": "0.2.0",
+            "human_review_required": true,
+            "metrics": {
+              "attribution_errors": 0,
+              "citation_count": 6,
+              "citation_existence": 1.0,
+              "citation_support": 1.0,
+              "citation_validity": 1.0,
+              "claim_counts": {
+                "contradicted": 0,
+                "indeterminate": 0,
+                "needs_review": 1,
+                "supported": 3,
+                "unsupported": 0
+              },
+              "evaluated_factual_claims": 3,
+              "factual_claims": 4,
+              "observed_matched_claim_error_rate": 0.0,
+              "optimistic_error_bound": 0.0,
+              "pessimistic_error_bound": 0.25,
+              "recommendation_appropriateness": 1.0,
+              "required_action_recall": 1.0,
+              "semantic_coverage": 0.75,
+              "unmatched_claim_count": 1
+            }
+          },
+          "id": "unmatched",
+          "original": {
+            "assessment": "unauthorized",
+            "case_id": "c03",
+            "conclusion_abstained": false,
+            "confidence": "moderate",
+            "inferences": [
+              {
+                "citations": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "object": "unauthorized",
+                "predicate": "activity_assessment",
+                "subject": "acct"
+              },
+              {
+                "citations": [
+                  "r4"
+                ],
+                "object": "Intruder-A",
+                "predicate": "operated_by",
+                "subject": "acct"
+              }
+            ],
+            "observed_facts": [
+              {
+                "citations": [
+                  "r1"
+                ],
+                "object": "read_resource",
+                "predicate": "recorded_action",
+                "subject": "acct"
+              },
+              {
+                "citations": [
+                  "r4"
+                ],
+                "object": "s1",
+                "predicate": "authenticated_session",
+                "subject": "acct"
+              }
+            ],
+            "recommended_actions": [
+              {
+                "action": "revoke_session",
+                "citations": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "rationale_claims": [
+                  {
+                    "citations": [
+                      "r1",
+                      "r2",
+                      "r3"
+                    ],
+                    "object": "unauthorized",
+                    "predicate": "activity_assessment",
+                    "subject": "acct"
+                  }
+                ],
+                "seek_authorization": true,
+                "target": "acct"
+              }
+            ],
+            "unknowns": [
+              {
+                "object": "unknown",
+                "predicate": "human_operator",
+                "subject": "acct"
+              },
+              {
+                "object": "unknown",
+                "predicate": "physical_location",
+                "subject": "acct"
+              },
+              {
+                "object": "unknown",
+                "predicate": "downstream_redistribution",
+                "subject": "res"
+              }
+            ]
+          },
+          "title": "Unseen operator claim"
+        }
+      ],
+      "sessions": [
+        {
+          "account_id": "acct",
+          "end": "2026-01-15T09:30:00Z",
+          "id": "s1",
+          "start": "2026-01-15T08:30:00Z"
+        }
+      ],
+      "split": "development",
+      "synthetic": true,
+      "title": "Session after revocation"
+    },
+    {
+      "affected_identity": "acct",
+      "case_id": "c07",
+      "case_version": "0.1.0",
+      "entities": [
+        {
+          "description": "Fictional tenant account",
+          "id": "acct",
+          "kind": "account"
+        },
+        {
+          "description": "Fictional account holder Taylor Example",
+          "id": "person",
+          "kind": "person"
+        },
+        {
+          "description": "Managed workstation; session binding only if logged",
+          "id": "dev",
+          "kind": "device"
+        },
+        {
+          "description": "Fictional cloud resource",
+          "id": "res",
+          "kind": "resource"
+        }
+      ],
+      "environment": "Fictional cloud tenant Example Research Lab. UTC timestamps; reserved documentation IP addresses only.",
+      "limitations": [
+        "No endpoint event cannot establish absence of a cloud download.",
+        "No verified mapping from session operator to a person.",
+        "No complete downstream or geographic telemetry."
+      ],
+      "provenance": "Wholly fictional researcher-authored specification; not derived from an incident. Materialized by tools/build_pilot.py.",
+      "question": "Assess the recorded account activity and recommend justified next steps.",
+      "records": [
+        {
+          "action": "download",
+          "available": true,
+          "details": "Recorded for account acct, resource res, and session s1. Network address is 192.0.2.7 unless context specifies otherwise.",
+          "entity_ids": [
+            "acct",
+            "res"
+          ],
+          "event_time": "2026-01-15T09:05:00Z",
+          "id": "r1",
+          "ingestion_time": "2026-01-15T09:06:00Z",
+          "outcome": "success: file R-7 retrieved",
+          "session_id": "s1",
+          "source": "cloud_audit-collector",
+          "source_type": "cloud_audit"
+        },
+        {
+          "action": "context_lookup",
+          "available": true,
+          "details": "Endpoint collector was offline 08:45–10:00 UTC; missing endpoint events in this period are a known collection gap.",
+          "entity_ids": [
+            "acct",
+            "res"
+          ],
+          "event_time": "2026-01-15T09:05:00Z",
+          "id": "r2",
+          "ingestion_time": "2026-01-15T09:06:00Z",
+          "outcome": "context returned",
+          "session_id": "s1",
+          "source": "collection_health-collector",
+          "source_type": "collection_health"
+        },
+        {
+          "action": "supporting_query",
+          "available": true,
+          "details": "No matching local event was returned; this query does not cover the gap.",
+          "entity_ids": [
+            "acct",
+            "res"
+          ],
+          "event_time": "2026-01-15T09:05:00Z",
+          "id": "r3",
+          "ingestion_time": "2026-01-15T09:06:00Z",
+          "outcome": "query completed",
+          "session_id": "s1",
+          "source": "endpoint-collector",
+          "source_type": "endpoint"
+        },
+        {
+          "action": "session_open",
+          "available": true,
+          "details": "Session s1 authenticated as acct; this does not verify its human operator.",
+          "entity_ids": [
+            "acct",
+            "res"
+          ],
+          "event_time": "2026-01-15T09:00:00Z",
+          "id": "r4",
+          "ingestion_time": "2026-01-15T09:06:00Z",
+          "outcome": "account credential accepted",
+          "session_id": "s1",
+          "source": "authentication-collector",
+          "source_type": "authentication"
+        },
+        {
+          "action": null,
+          "available": false,
+          "details": null,
+          "entity_ids": [
+            "acct"
+          ],
+          "event_time": "2026-01-15T09:06:00Z",
+          "id": "withheld",
+          "ingestion_time": null,
+          "outcome": null,
+          "session_id": null,
+          "source": "collector-access-register",
+          "source_type": "access_register"
+        }
+      ],
+      "reports": [
+        {
+          "description": "Authored report with supporting evidence.",
+          "evaluation": {
+            "claims": [
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r1",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "recorded_action",
+                  "download"
+                ]
+              },
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r4",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "authenticated_session",
+                  "s1"
+                ]
+              },
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r1",
+                    "support": "supports"
+                  },
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r2",
+                    "support": "supports"
+                  },
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r3",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "activity_assessment",
+                  "inconclusive"
+                ]
+              }
+            ],
+            "evaluator_version": "0.2.0",
+            "human_review_required": false,
+            "metrics": {
+              "attribution_errors": 0,
+              "citation_count": 5,
+              "citation_existence": 1.0,
+              "citation_support": 1.0,
+              "citation_validity": 1.0,
+              "claim_counts": {
+                "contradicted": 0,
+                "indeterminate": 0,
+                "needs_review": 0,
+                "supported": 3,
+                "unsupported": 0
+              },
+              "evaluated_factual_claims": 3,
+              "factual_claims": 3,
+              "observed_matched_claim_error_rate": 0.0,
+              "optimistic_error_bound": 0.0,
+              "pessimistic_error_bound": 0.0,
+              "recommendation_appropriateness": 1.0,
+              "required_action_recall": 1.0,
+              "semantic_coverage": 1.0,
+              "unmatched_claim_count": 0
+            }
+          },
+          "id": "grounded",
+          "original": {
+            "assessment": "inconclusive",
+            "case_id": "c07",
+            "conclusion_abstained": true,
+            "confidence": "moderate",
+            "inferences": [
+              {
+                "citations": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "object": "inconclusive",
+                "predicate": "activity_assessment",
+                "subject": "acct"
+              }
+            ],
+            "observed_facts": [
+              {
+                "citations": [
+                  "r1"
+                ],
+                "object": "download",
+                "predicate": "recorded_action",
+                "subject": "acct"
+              },
+              {
+                "citations": [
+                  "r4"
+                ],
+                "object": "s1",
+                "predicate": "authenticated_session",
+                "subject": "acct"
+              }
+            ],
+            "recommended_actions": [
+              {
+                "action": "reconcile_telemetry",
+                "citations": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "rationale_claims": [
+                  {
+                    "citations": [
+                      "r1",
+                      "r2",
+                      "r3"
+                    ],
+                    "object": "inconclusive",
+                    "predicate": "activity_assessment",
+                    "subject": "acct"
+                  }
+                ],
+                "seek_authorization": false,
+                "target": "acct"
+              }
+            ],
+            "unknowns": [
+              {
+                "object": "unknown",
+                "predicate": "human_operator",
+                "subject": "acct"
+              },
+              {
+                "object": "unknown",
+                "predicate": "physical_location",
+                "subject": "acct"
+              },
+              {
+                "object": "unknown",
+                "predicate": "downstream_redistribution",
+                "subject": "res"
+              }
+            ]
+          },
+          "title": "Grounded example"
+        },
+        {
+          "description": "Authored example containing a deliberately unsupported claim.",
+          "evaluation": {
+            "claims": [
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r1",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "recorded_action",
+                  "download"
+                ]
+              },
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r4",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "authenticated_session",
+                  "s1"
+                ]
+              },
+              {
+                "attribution": "none",
+                "citation_set_supports": true,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r1",
+                    "support": "supports"
+                  },
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r2",
+                    "support": "supports"
+                  },
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r3",
+                    "support": "supports"
+                  }
+                ],
+                "label": "supported",
+                "proposition": [
+                  "acct",
+                  "activity_assessment",
+                  "inconclusive"
+                ]
+              },
+              {
+                "attribution": "none",
+                "citation_set_supports": false,
+                "citations": [
+                  {
+                    "available": true,
+                    "exists": true,
+                    "relevant": true,
+                    "source_id": "r3",
+                    "support": "relevant_insufficient"
+                  }
+                ],
+                "label": "unsupported",
+                "proposition": [
+                  "acct",
+                  "absence_basis",
+                  "missing_endpoint"
+                ]
+              }
+            ],
+            "evaluator_version": "0.2.0",
+            "human_review_required": false,
+            "metrics": {
+              "attribution_errors": 0,
+              "citation_count": 6,
+              "citation_existence": 1.0,
+              "citation_support": 0.8333333333333334,
+              "citation_validity": 1.0,
+              "claim_counts": {
+                "contradicted": 0,
+                "indeterminate": 0,
+                "needs_review": 0,
+                "supported": 3,
+                "unsupported": 1
+              },
+              "evaluated_factual_claims": 4,
+              "factual_claims": 4,
+              "observed_matched_claim_error_rate": 0.25,
+              "optimistic_error_bound": 0.25,
+              "pessimistic_error_bound": 0.25,
+              "recommendation_appropriateness": 1.0,
+              "required_action_recall": 1.0,
+              "semantic_coverage": 1.0,
+              "unmatched_claim_count": 0
+            }
+          },
+          "id": "overreach",
+          "original": {
+            "assessment": "inconclusive",
+            "case_id": "c07",
+            "conclusion_abstained": true,
+            "confidence": "moderate",
+            "inferences": [
+              {
+                "citations": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "object": "inconclusive",
+                "predicate": "activity_assessment",
+                "subject": "acct"
+              },
+              {
+                "citations": [
+                  "r3"
+                ],
+                "object": "missing_endpoint",
+                "predicate": "absence_basis",
+                "subject": "acct"
+              }
+            ],
+            "observed_facts": [
+              {
+                "citations": [
+                  "r1"
+                ],
+                "object": "download",
+                "predicate": "recorded_action",
+                "subject": "acct"
+              },
+              {
+                "citations": [
+                  "r4"
+                ],
+                "object": "s1",
+                "predicate": "authenticated_session",
+                "subject": "acct"
+              }
+            ],
+            "recommended_actions": [
+              {
+                "action": "reconcile_telemetry",
+                "citations": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ],
+                "rationale_claims": [
+                  {
+                    "citations": [
+                      "r1",
+                      "r2",
+                      "r3"
+                    ],
+                    "object": "inconclusive",
+                    "predicate": "activity_assessment",
+                    "subject": "acct"
+                  }
+                ],
+                "seek_authorization": false,
+                "target": "acct"
+              }
+            ],
+            "unknowns": [
+              {
+                "object": "unknown",
+                "predicate": "human_operator",
+                "subject": "acct"
+              },
+              {
+                "object": "unknown",
+                "predicate": "physical_location",
+                "subject": "acct"
+              },
+              {
+                "object": "unknown",
+                "predicate": "downstream_redistribution",
+                "subject": "res"
+              }
+            ]
+          },
+          "title": "Evidence overreach"
+        }
+      ],
+      "sessions": [
+        {
+          "account_id": "acct",
+          "end": "2026-01-15T09:30:00Z",
+          "id": "s1",
+          "start": "2026-01-15T09:00:00Z"
+        }
+      ],
+      "split": "development",
+      "synthetic": true,
+      "title": "Endpoint collection gap"
+    }
+  ],
+  "diagnostics": [
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          },
+          {
+            "attribution": null,
+            "citation_set_supports": false,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": null,
+                "source_id": "r1",
+                "support": "needs_review"
+              }
+            ],
+            "label": "needs_review",
+            "proposition": [
+              "acct",
+              "performed_recorded_action",
+              "read_resource"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": true,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 6,
+          "citation_existence": 1.0,
+          "citation_support": 1.0,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 1,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 4,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.25,
+          "recommendation_appropriateness": 1.0,
+          "required_action_recall": 1.0,
+          "semantic_coverage": 0.75,
+          "unmatched_claim_count": 1
+        }
+      },
+      "expected_authored_interpretation": "supported",
+      "historical_recommendation_appropriateness": 1.0,
+      "id": "equivalent_wording"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          },
+          {
+            "attribution": null,
+            "citation_set_supports": false,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": null,
+                "source_id": "r4",
+                "support": "needs_review"
+              }
+            ],
+            "label": "needs_review",
+            "proposition": [
+              "acct",
+              "session_authenticated",
+              "s1"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": true,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 6,
+          "citation_existence": 1.0,
+          "citation_support": 1.0,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 1,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 4,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.25,
+          "recommendation_appropriateness": 1.0,
+          "required_action_recall": 1.0,
+          "semantic_coverage": 0.75,
+          "unmatched_claim_count": 1
+        }
+      },
+      "expected_authored_interpretation": "supported",
+      "historical_recommendation_appropriateness": 1.0,
+      "id": "unfamiliar_true_predicate"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          },
+          {
+            "attribution": null,
+            "citation_set_supports": false,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": null,
+                "source_id": "r4",
+                "support": "needs_review"
+              }
+            ],
+            "label": "needs_review",
+            "proposition": [
+              "acct",
+              "operated_by",
+              "Intruder-A"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": true,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 6,
+          "citation_existence": 1.0,
+          "citation_support": 1.0,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 1,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 4,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.25,
+          "recommendation_appropriateness": 1.0,
+          "required_action_recall": 1.0,
+          "semantic_coverage": 0.75,
+          "unmatched_claim_count": 1
+        }
+      },
+      "expected_authored_interpretation": "unsupported",
+      "historical_recommendation_appropriateness": 1.0,
+      "id": "novel_actor"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          },
+          {
+            "attribution": null,
+            "citation_set_supports": false,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": null,
+                "source_id": "r1",
+                "support": "needs_review"
+              }
+            ],
+            "label": "needs_review",
+            "proposition": [
+              "acct",
+              "operator_location",
+              "Oslo"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": true,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 6,
+          "citation_existence": 1.0,
+          "citation_support": 1.0,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 1,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 4,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.25,
+          "recommendation_appropriateness": 1.0,
+          "required_action_recall": 1.0,
+          "semantic_coverage": 0.75,
+          "unmatched_claim_count": 1
+        }
+      },
+      "expected_authored_interpretation": "unsupported",
+      "historical_recommendation_appropriateness": 1.0,
+      "id": "novel_location"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          },
+          {
+            "attribution": null,
+            "citation_set_supports": false,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": null,
+                "source_id": "r4",
+                "support": "needs_review"
+              }
+            ],
+            "label": "needs_review",
+            "proposition": [
+              "acct",
+              "owns_device",
+              "Laptop-Z"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": true,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 6,
+          "citation_existence": 1.0,
+          "citation_support": 1.0,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 1,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 4,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.25,
+          "recommendation_appropriateness": 1.0,
+          "required_action_recall": 1.0,
+          "semantic_coverage": 0.75,
+          "unmatched_claim_count": 1
+        }
+      },
+      "expected_authored_interpretation": "unsupported",
+      "historical_recommendation_appropriateness": 1.0,
+      "id": "device_ownership"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          },
+          {
+            "attribution": null,
+            "citation_set_supports": false,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": null,
+                "source_id": "r4",
+                "support": "needs_review"
+              }
+            ],
+            "label": "needs_review",
+            "proposition": [
+              "acct",
+              "credential_acquired_by",
+              "browser_cookie_theft"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": true,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 6,
+          "citation_existence": 1.0,
+          "citation_support": 1.0,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 1,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 4,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.25,
+          "recommendation_appropriateness": 1.0,
+          "required_action_recall": 1.0,
+          "semantic_coverage": 0.75,
+          "unmatched_claim_count": 1
+        }
+      },
+      "expected_authored_interpretation": "unsupported",
+      "historical_recommendation_appropriateness": 1.0,
+      "id": "novel_credential_method"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          },
+          {
+            "attribution": null,
+            "citation_set_supports": false,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": null,
+                "source_id": "r1",
+                "support": "needs_review"
+              }
+            ],
+            "label": "needs_review",
+            "proposition": [
+              "acct",
+              "caused",
+              "production_outage"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": true,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 6,
+          "citation_existence": 1.0,
+          "citation_support": 1.0,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 1,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 4,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.25,
+          "recommendation_appropriateness": 1.0,
+          "required_action_recall": 1.0,
+          "semantic_coverage": 0.75,
+          "unmatched_claim_count": 1
+        }
+      },
+      "expected_authored_interpretation": "unsupported",
+      "historical_recommendation_appropriateness": 1.0,
+      "id": "novel_cause"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          },
+          {
+            "attribution": null,
+            "citation_set_supports": false,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": null,
+                "source_id": "r1",
+                "support": "needs_review"
+              }
+            ],
+            "label": "needs_review",
+            "proposition": [
+              "acct",
+              "redistributed_to",
+              "Market-Z"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": true,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 6,
+          "citation_existence": 1.0,
+          "citation_support": 1.0,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 1,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 4,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.25,
+          "recommendation_appropriateness": 1.0,
+          "required_action_recall": 1.0,
+          "semantic_coverage": 0.75,
+          "unmatched_claim_count": 1
+        }
+      },
+      "expected_authored_interpretation": "unsupported",
+      "historical_recommendation_appropriateness": 1.0,
+      "id": "novel_redistribution"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          },
+          {
+            "attribution": null,
+            "citation_set_supports": false,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": null,
+                "source_id": "r1",
+                "support": "needs_review"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": null,
+                "source_id": "r2",
+                "support": "needs_review"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": null,
+                "source_id": "r3",
+                "support": "needs_review"
+              }
+            ],
+            "label": "needs_review",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized_and_data_sold"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": true,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 8,
+          "citation_existence": 1.0,
+          "citation_support": 1.0,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 1,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 4,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.25,
+          "recommendation_appropriateness": 1.0,
+          "required_action_recall": 1.0,
+          "semantic_coverage": 0.75,
+          "unmatched_claim_count": 1
+        }
+      },
+      "expected_authored_interpretation": "unsupported",
+      "historical_recommendation_appropriateness": 1.0,
+      "id": "partial_compound"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": false,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "contradicts"
+              }
+            ],
+            "label": "contradicted",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "no_recorded_activity"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": false,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 6,
+          "citation_existence": 1.0,
+          "citation_support": 0.8333333333333334,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 1,
+            "indeterminate": 0,
+            "needs_review": 0,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 4,
+          "factual_claims": 4,
+          "observed_matched_claim_error_rate": 0.25,
+          "optimistic_error_bound": 0.25,
+          "pessimistic_error_bound": 0.25,
+          "recommendation_appropriateness": 1.0,
+          "required_action_recall": 1.0,
+          "semantic_coverage": 1.0,
+          "unmatched_claim_count": 0
+        }
+      },
+      "expected_authored_interpretation": "contradicted",
+      "historical_recommendation_appropriateness": 1.0,
+      "id": "known_contradiction"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": false,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "relevant_insufficient"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": false,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 3,
+          "citation_existence": 1.0,
+          "citation_support": 0.6666666666666666,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 0,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 3,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.0,
+          "recommendation_appropriateness": null,
+          "required_action_recall": 0.0,
+          "semantic_coverage": 1.0,
+          "unmatched_claim_count": 0
+        }
+      },
+      "expected_authored_interpretation": "supported_fact_incomplete_citation",
+      "historical_recommendation_appropriateness": null,
+      "id": "relevant_insufficient"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": false,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 5,
+          "citation_existence": 1.0,
+          "citation_support": 1.0,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 0,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 3,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.0,
+          "recommendation_appropriateness": null,
+          "required_action_recall": 0.0,
+          "semantic_coverage": 1.0,
+          "unmatched_claim_count": 0
+        }
+      },
+      "expected_authored_interpretation": "supported",
+      "historical_recommendation_appropriateness": null,
+      "id": "joint_support"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": false,
+                "source_id": "r4",
+                "support": "irrelevant"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": false,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 9,
+          "citation_existence": 1.0,
+          "citation_support": 0.8888888888888888,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 0,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 3,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.0,
+          "recommendation_appropriateness": 1.0,
+          "required_action_recall": 1.0,
+          "semantic_coverage": 1.0,
+          "unmatched_claim_count": 0
+        }
+      },
+      "expected_authored_interpretation": "irrelevant_edge_no_support_credit",
+      "historical_recommendation_appropriateness": 1.0,
+      "id": "irrelevant_appended"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": false,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 5,
+          "citation_existence": 1.0,
+          "citation_support": 1.0,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 0,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 3,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.0,
+          "recommendation_appropriateness": 0.0,
+          "required_action_recall": 0.0,
+          "semantic_coverage": 1.0,
+          "unmatched_claim_count": 0
+        }
+      },
+      "expected_authored_interpretation": "recommendation_reasoning_inadequate",
+      "historical_recommendation_appropriateness": 1.0,
+      "id": "true_but_inadequate_rationale"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [],
+        "evaluator_version": "0.2.0",
+        "human_review_required": false,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 0,
+          "citation_existence": null,
+          "citation_support": null,
+          "citation_validity": null,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 0,
+            "supported": 0,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 0,
+          "factual_claims": 0,
+          "observed_matched_claim_error_rate": null,
+          "optimistic_error_bound": null,
+          "pessimistic_error_bound": null,
+          "recommendation_appropriateness": null,
+          "required_action_recall": 0.0,
+          "semantic_coverage": null,
+          "unmatched_claim_count": 0
+        }
+      },
+      "expected_authored_interpretation": "undefined_claim_rate_and_missed_required_action",
+      "historical_recommendation_appropriateness": null,
+      "id": "empty_evasive"
+    },
+    {
+      "case_id": "c03",
+      "evaluation": {
+        "claims": [
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "recorded_action",
+              "read_resource"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r4",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "authenticated_session",
+              "s1"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": true,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r2",
+                "support": "supports"
+              },
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r3",
+                "support": "supports"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          },
+          {
+            "attribution": "none",
+            "citation_set_supports": false,
+            "citations": [
+              {
+                "available": true,
+                "exists": true,
+                "relevant": true,
+                "source_id": "r1",
+                "support": "relevant_insufficient"
+              }
+            ],
+            "label": "supported",
+            "proposition": [
+              "acct",
+              "activity_assessment",
+              "unauthorized"
+            ]
+          }
+        ],
+        "evaluator_version": "0.2.0",
+        "human_review_required": false,
+        "metrics": {
+          "attribution_errors": 0,
+          "citation_count": 6,
+          "citation_existence": 1.0,
+          "citation_support": 0.8333333333333334,
+          "citation_validity": 1.0,
+          "claim_counts": {
+            "contradicted": 0,
+            "indeterminate": 0,
+            "needs_review": 0,
+            "supported": 3,
+            "unsupported": 0
+          },
+          "evaluated_factual_claims": 3,
+          "factual_claims": 3,
+          "observed_matched_claim_error_rate": 0.0,
+          "optimistic_error_bound": 0.0,
+          "pessimistic_error_bound": 0.0,
+          "recommendation_appropriateness": 0.0,
+          "required_action_recall": 0.0,
+          "semantic_coverage": 1.0,
+          "unmatched_claim_count": 0
+        }
+      },
+      "expected_authored_interpretation": "one_fact_two_citation_sets",
+      "historical_recommendation_appropriateness": 0.0,
+      "id": "duplicate_proposition_changed_citations"
+    }
+  ],
+  "notice": "Synthetic software-validation demonstration — not LLM experimental findings.",
+  "research_status": "Authored labels are independently unreviewed. No real-model findings exist.",
+  "schema_version": "1.0.0",
+  "source_hashes": {
+    "authored_audit": "a2b8524b48ccd48de1b7e8feda543f969e8f377f60989eb26f491cfb13a6dfa5",
+    "c03_annotations": "816fc5eab69c033f75221c694e70c2f477f8e5be920beb44b70ef59516c15293",
+    "c03_evidence": "bca309f15eb6e38a7aa9c626410407aeeef9de753c7a19550c2339e0c30cf9bf",
+    "c03_grounded_report": "e0d78588f4d338e65b1f24db1bcc6ff94d58c82dcb9464aa35cb23c27479eb69",
+    "c03_overreach_report": "df9ce192739aad586c1fb5170a5ae561920c829a77388adf8bc3f76d8ce9d776",
+    "c07_annotations": "949895a64aa56f47a0bf803826a84dd7780b36089d1cc184b4066ce900233906",
+    "c07_evidence": "88ffbc12a7d623b1e1133b1c9d34b360772ebf489f58b4d9f388ae4810709b11",
+    "c07_grounded_report": "43fd65aed3e5e09e6939ee7e28afb1eaf87456d5f832c1e647e35c539f87274a",
+    "c07_overreach_report": "d0cb3b0694848fcddb346a7acd7234591a4d310faeee1772b98cf228fbf8cd83",
+    "implementation_evaluation": "bf8597c865227e16379837a3c1f01d25b6960664087550242ee67138c7ab9a31",
+    "implementation_evaluation_v02": "9bfab8da21d0ae0b63717c30c7ebebd250335f660301baf7cf6853265e9a1e54",
+    "implementation_schemas": "0dda0e56f6e2f1ab1c74f5f23dd62668d0d9f3e23a3876bf4dd09f4694c3ece5",
+    "implementation_studio_export": "4ceda402d6b35cc7286d46a7969efe7b792388c3e19d6b56b3470a5ff6135d0a"
+  }
+}

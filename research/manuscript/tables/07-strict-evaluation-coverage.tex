@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\caption{Original Strict Evaluation Coverage by AI Service}\label{tab:strict-evaluation-coverage}
+\vspace{4pt}
+\renewcommand{\arraystretch}{1.11}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.680\hsize\linewidth=\hsize\raggedright\arraybackslash}X >{\hsize=0.760\hsize\linewidth=\hsize\raggedleft\arraybackslash}X >{\hsize=0.760\hsize\linewidth=\hsize\raggedleft\arraybackslash}X >{\hsize=0.800\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
+\toprule
+\textbf{AI service} & \textbf{Stage A} & \textbf{Stage B} & \textbf{Overall} \\
+\midrule
+ChatGPT & 24/24 & 55/72 & 79/96 \\
+Claude & 0/24 & 47/72 & 47/96 \\
+Gemini & 6/24 & 29/72 & 35/96 \\
+DeepSeek & 12/24 & 49/72 & 61/96 \\
+Microsoft Copilot & 6/24 & 14/72 & 20/96 \\
+\midrule
+\textbf{Total} & \textbf{48/120} & \textbf{194/360} & \textbf{242/480} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}
+\small\noindent \textit{Note.} Each service received 96 scheduled assignments over two evaluation passes. Acceptance measures response-contract compliance, not reasoning accuracy.
+\end{minipage}
+\end{table}

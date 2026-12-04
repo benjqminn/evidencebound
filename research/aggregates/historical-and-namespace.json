@@ -1,0 +1,149 @@
+{
+  "retrospective_cases": {
+    "d14": {
+      "nonexistent": 19,
+      "classifiable": 40,
+      "admitted": 4
+    },
+    "d15": {
+      "nonexistent": 0,
+      "classifiable": 65,
+      "admitted": 4
+    },
+    "d16": {
+      "nonexistent": 27,
+      "classifiable": 38,
+      "admitted": 3
+    },
+    "d18": {
+      "nonexistent": 0,
+      "classifiable": 82,
+      "admitted": 3
+    }
+  },
+  "namespace_case_arms": [
+    {
+      "mission": "017",
+      "case": "d14",
+      "group": "Selected",
+      "arm": "original",
+      "composite_status": "invalid_references",
+      "primary_counts": [
+        5,
+        11
+      ]
+    },
+    {
+      "mission": "017",
+      "case": "d14",
+      "group": "Selected",
+      "arm": "namespaced",
+      "composite_status": "success",
+      "primary_counts": [
+        0,
+        10
+      ]
+    },
+    {
+      "mission": "017",
+      "case": "d16",
+      "group": "Selected",
+      "arm": "namespaced",
+      "composite_status": "strict_rejection",
+      "primary_counts": null
+    },
+    {
+      "mission": "017",
+      "case": "d16",
+      "group": "Selected",
+      "arm": "original",
+      "composite_status": "invalid_references",
+      "primary_counts": [
+        10,
+        11
+      ]
+    },
+    {
+      "mission": "018",
+      "case": "d13",
+      "group": "Transfer",
+      "arm": "original",
+      "composite_status": "success",
+      "primary_counts": [
+        0,
+        26
+      ]
+    },
+    {
+      "mission": "018",
+      "case": "d13",
+      "group": "Transfer",
+      "arm": "namespaced",
+      "composite_status": "strict_rejection",
+      "primary_counts": null
+    },
+    {
+      "mission": "018",
+      "case": "d14",
+      "group": "Repeat",
+      "arm": "namespaced",
+      "composite_status": "success",
+      "primary_counts": [
+        0,
+        9
+      ]
+    },
+    {
+      "mission": "018",
+      "case": "d14",
+      "group": "Repeat",
+      "arm": "original",
+      "composite_status": "success",
+      "primary_counts": [
+        0,
+        11
+      ]
+    },
+    {
+      "mission": "018",
+      "case": "d17",
+      "group": "Transfer",
+      "arm": "namespaced",
+      "composite_status": "success",
+      "primary_counts": [
+        0,
+        12
+      ]
+    },
+    {
+      "mission": "018",
+      "case": "d17",
+      "group": "Transfer",
+      "arm": "original",
+      "composite_status": "success",
+      "primary_counts": [
+        0,
+        9
+      ]
+    },
+    {
+      "mission": "018",
+      "case": "d16",
+      "group": "Repeat",
+      "arm": "original",
+      "composite_status": "invalid_references",
+      "primary_counts": [
+        8,
+        9
+      ]
+    },
+    {
+      "mission": "018",
+      "case": "d16",
+      "group": "Repeat",
+      "arm": "namespaced",
+      "composite_status": "strict_rejection",
+      "primary_counts": null
+    }
+  ]
+}

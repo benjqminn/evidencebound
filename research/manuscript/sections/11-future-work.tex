@@ -1,0 +1,13 @@
+\section{Future Work}\label{sec:future-work}
+
+The most immediate extension of EvidenceBound is independent semantic validation. Qualified reviewers should assess the evidence boundaries before examining generated reports, allowing disagreements concerning evidence sufficiency to be distinguished from disagreements concerning model-generated conclusions.
+
+A larger investigation corpus would also help determine whether the observed source-reference patterns recur across different security mechanisms and evidence representations. Future case construction should incorporate independently reviewed scenarios, varied record structures, and investigation questions that cannot be resolved through simple formatting or record-count cues.
+
+Further experiments should examine whether the observed failure patterns persist across different model families, parameter sizes, inference configurations, and structured-generation techniques. Such comparisons would provide a stronger basis for distinguishing limitations associated with a particular model from limitations associated with the broader investigation framework.
+
+The supplementary evaluation procedure could also benefit from prospective improvements to response collection. These include validating the response contract before large-scale evaluation, counterbalancing evidence-state order, reducing shared conversational context, and establishing explicit recovery procedures before observing experimental outcomes.
+
+Finally, future work should examine how evidence-grounding mechanisms influence human security analysts. Controlled studies could compare analyst decisions when generated reports provide ordinary citations, explicit evidence-support assessments, or structured descriptions of unresolved information.
+
+Such studies would extend EvidenceBound beyond report-level measurements and investigate whether improved evidence presentation contributes to more accurate, efficient, and appropriately cautious security decisions.

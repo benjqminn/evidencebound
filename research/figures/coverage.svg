@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="355" viewBox="0 0 900 355" role="img" aria-labelledby="title">
+<title id="title">Usable judgments differed by service and stage</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="39" font-size="23" text-anchor="start" fill="#162431" font-weight="700">Usable judgments differed by service and stage</text>
+<text x="30" y="72" font-size="16" text-anchor="start" fill="#4c6170">Valid assignments / scheduled assignments, both passes</text>
+<text x="200" y="110" font-size="15" text-anchor="start" fill="#162431" font-weight="700">Evidence only</text>
+<text x="30" y="151" font-size="15" text-anchor="start" fill="#162431">ChatGPT</text>
+<rect x="200" y="138" width="205.00" height="16" fill="#d9e1e6"/>
+<rect x="200" y="138" width="205.00" height="16" fill="#0f766e"/>
+<text x="419" y="151" font-size="15" text-anchor="start" fill="#162431">24/24</text>
+<text x="30" y="191" font-size="15" text-anchor="start" fill="#162431">Claude</text>
+<rect x="200" y="178" width="205.00" height="16" fill="#d9e1e6"/>
+<rect x="200" y="178" width="0.00" height="16" fill="#0f766e"/>
+<text x="419" y="191" font-size="15" text-anchor="start" fill="#162431">0/24</text>
+<text x="30" y="231" font-size="15" text-anchor="start" fill="#162431">Gemini</text>
+<rect x="200" y="218" width="205.00" height="16" fill="#d9e1e6"/>
+<rect x="200" y="218" width="51.25" height="16" fill="#0f766e"/>
+<text x="419" y="231" font-size="15" text-anchor="start" fill="#162431">6/24</text>
+<text x="30" y="271" font-size="15" text-anchor="start" fill="#162431">DeepSeek</text>
+<rect x="200" y="258" width="205.00" height="16" fill="#d9e1e6"/>
+<rect x="200" y="258" width="102.50" height="16" fill="#0f766e"/>
+<text x="419" y="271" font-size="15" text-anchor="start" fill="#162431">12/24</text>
+<text x="30" y="311" font-size="15" text-anchor="start" fill="#162431">Microsoft Copilot</text>
+<rect x="200" y="298" width="205.00" height="16" fill="#d9e1e6"/>
+<rect x="200" y="298" width="51.25" height="16" fill="#0f766e"/>
+<text x="419" y="311" font-size="15" text-anchor="start" fill="#162431">6/24</text>
+<text x="525" y="110" font-size="15" text-anchor="start" fill="#162431" font-weight="700">Evidence and report</text>
+<rect x="525" y="138" width="205.00" height="16" fill="#d9e1e6"/>
+<rect x="525" y="138" width="156.60" height="16" fill="#204a77"/>
+<text x="744" y="151" font-size="15" text-anchor="start" fill="#162431">55/72</text>
+<rect x="525" y="178" width="205.00" height="16" fill="#d9e1e6"/>
+<rect x="525" y="178" width="133.82" height="16" fill="#204a77"/>
+<text x="744" y="191" font-size="15" text-anchor="start" fill="#162431">47/72</text>
+<rect x="525" y="218" width="205.00" height="16" fill="#d9e1e6"/>
+<rect x="525" y="218" width="82.57" height="16" fill="#204a77"/>
+<text x="744" y="231" font-size="15" text-anchor="start" fill="#162431">29/72</text>
+<rect x="525" y="258" width="205.00" height="16" fill="#d9e1e6"/>
+<rect x="525" y="258" width="139.51" height="16" fill="#204a77"/>
+<text x="744" y="271" font-size="15" text-anchor="start" fill="#162431">49/72</text>
+<rect x="525" y="298" width="205.00" height="16" fill="#d9e1e6"/>
+<rect x="525" y="298" width="39.86" height="16" fill="#204a77"/>
+<text x="744" y="311" font-size="15" text-anchor="start" fill="#162431">14/72</text>
+</g>
+</svg>

@@ -1,0 +1,141 @@
+\section{Experimental Methodology}\label{sec:methodology}
+
+The empirical research consists of three development studies and a supplementary evaluation. The first study retrospectively examines source-reference errors in previously generated reports. The second investigates whether modifying source identifiers reduces those errors. The third examines the effects of citation and uncertainty instructions under complete and incomplete evidence. The supplementary evaluation extends the third study by examining the semantic assessments returned by five AI services.
+
+The experimental inventory distinguishes scheduled report-generation calls from supplementary evaluation assignments and retrospective analytical procedures. These units are not treated as interchangeable because they represent different stages of the research. In particular, repeated assessments of the same investigation report do not constitute additional independent report-generation experiments. Table~\ref{tab:experiment-inventory} summarizes the schedule.
+
+\input{tables/02-experiment-inventory}
+
+\subsection{Model Configuration}
+
+The three development studies used Qwen2.5 3B as the report-generation model. The namespace and evidence-sufficiency experiments used a quantized Q4\texttt{\symbol{95}}K\texttt{\symbol{95}}M model running locally through Ollama 0.40.16.
+
+The runtime configuration specified a temperature of zero, an 8,192-token context window, a maximum output length of 2,048 tokens, and a 20-second client deadline. Calls were executed serially without automatic retries. Model identity, prompt configurations, and experimental schedules were verified before execution.
+
+The experimental configuration is distinguished from the environment in which earlier development outputs were produced. Although matching model identifiers and generation settings improve the traceability of an experiment, they do not establish that separate execution environments will produce identical responses. The preserved execution manifests provide the appropriate basis for examining configuration equivalence across experimental runs.
+
+The namespace and evidence-sufficiency calls used a 6,144-token input budget. For the 48 sufficiency calls, backend-reported input counts ranged from 1,555 to 1,764 tokens. The full live wrapped token sequences were unavailable.
+
+Historical development outputs used the same pinned model, although complete equivalence between their runtime environments and the subsequent experiments could not be established. The historical results are therefore treated as retrospective observations rather than fully controlled replications.
+
+\subsection{Retrospective Source-Reference Analysis}
+
+The initial analysis examined 16 scheduled development reports across four fictional investigation cases and four prompting conditions. Reports that passed strict validation were inspected for citation occurrences corresponding to visible, withheld, nonexistent, or ambiguous source identifiers.
+
+Particular attention was given to nonexistent identifiers that exactly matched action values contained elsewhere in the same evidence collection. Repeated occurrences were retained rather than collapsed into unique strings because a single incorrect identifier could appear in several parts of an investigation.
+
+The analysis also counted affected reports, distinct erroneous strings, and repeated report--string combinations. These measurements distinguish the frequency of individual reference errors from the number of reports containing them.
+
+An exact match between a nonexistent reference and a visible action value establishes a cross-field association. It does not establish why the model generated the reference or which source the model intended to cite.
+
+\subsection{Source-Identifier Namespace Experiment}
+
+Following the retrospective analysis, an exploratory intervention was conducted to investigate whether distinguishing source identifiers more explicitly from other evidence fields could reduce cross-field reference errors.
+
+The intervention replaced the original record identifiers with namespaced identifiers consisting of the prefix rec: followed by the first 12 hexadecimal characters of a SHA-256 digest derived from the case identifier and original record identifier. The original mapping was retained, while the remaining evidence content was preserved.
+
+The intervention was intended to make source identifiers more distinguishable from other values appearing within the evidence records. However, replacing the original identifiers also altered their textual representation and potentially their tokenization. The comparison therefore examines the combined effects of the implemented identifier transformation rather than isolating the influence of semantic namespacing independently of other representational changes.
+
+Both experimental arms used the same explicit-citation prompting condition, report schema, and case-level seed. The model received only the evidence representation assigned to that arm.
+
+An initial experiment examined two cases selected because of previously observed reference errors. A subsequent replication revisited those cases and introduced two additional development cases. The combined experiment consisted of 12 scheduled calls across six paired case blocks.
+
+The primary measurement was the proportion of classifiable citation occurrences that referenced nonexistent identifiers matching visible action values. Rates were calculated only for strictly accepted reports containing classifiable citations.
+
+A secondary analysis examined whether reports simultaneously passed strict validation, contained classifiable citations, and avoided invalid references. This composite measurement was introduced retrospectively to account for unsuccessful outputs that would otherwise be excluded from citation-rate comparisons.
+
+\subsection{Evidence-Sufficiency Experiment}
+
+The evidence-sufficiency experiment investigated whether a model could distinguish between questions that the available evidence could resolve and those that remained underdetermined.
+
+Six fictional cases were constructed, each containing a specific investigative proposition and six evidence records. The complete collection contained all six records. Its incomplete counterpart withheld one designated record while preserving the question, remaining records, and their relative order.
+
+The paired construction was intended to preserve the underlying investigative problem while changing the information available to resolve it. Each withheld record was selected because it contained information intended to distinguish between competing interpretations of the remaining evidence. The resulting incomplete collection was therefore designed to leave the target proposition unresolved rather than establish its opposite.
+
+These evidence boundaries represent researcher-authored experimental expectations. Their construction provides a consistent basis for comparing the two evidence states, but their correctness remains subject to independent examination.
+
+Table~\ref{tab:case-design} summarizes the six investigation cases and their expected evidentiary dispositions. The cases were designed so that three target propositions would be supported and three contradicted under complete evidence. Under incomplete evidence, all six were intended to remain underdetermined. These dispositions were specified by the researcher and were not independently validated.
+
+\input{tables/03-case-design}
+
+The cases addressed six different investigative mechanisms: physical device identity, revision-bound file identity, access revocation, timestamp interpretation, service-role attribution, and exported field coverage.
+
+For example, the access-revocation case asks whether a permission revocation became effective before a deadline. Records establishing that a revocation request was accepted do not necessarily establish that the corresponding state change occurred. Withholding the authoritative transition record creates an evidentiary gap while leaving the remaining investigation context intact.
+
+Four prompting conditions were evaluated in both evidence states. The baseline condition contained neither the additional citation instruction nor the additional structured-uncertainty instruction. The remaining conditions introduced the citation instruction, the uncertainty instruction, or both.
+
+The four conditions permit separate descriptive comparisons of the additional citation and uncertainty instructions, as well as examination of their combined presence. The comparison concerns the specific instruction wording implemented in EvidenceBound rather than every possible approach to citation enforcement or uncertainty communication. Consequently, the observed results should not be interpreted as general estimates of the effectiveness of these prompting techniques.
+
+The four prompting conditions are summarized in Table~\ref{tab:prompt-conditions}. The resulting factorial design contained 48 scheduled model calls, representing six cases, two evidence states, and four prompting conditions. Three cases began with complete evidence and three with incomplete evidence. Prompt-condition order was balanced across the case--state blocks, and the order used for incomplete evidence reversed the corresponding complete-evidence order within each case.
+
+\input{tables/04-prompt-conditions}
+
+The same case-level seed was retained across all eight calls associated with a case. The experimental schedule, input hashes, model configuration, and report schema were frozen before execution.
+
+Withholding a record necessarily changes the amount of information presented to the model. Consequently, the comparison concerns the specific evidence-withholding intervention used in this experiment rather than an isolated manipulation of uncertainty without any accompanying changes in prompt content.
+
+\subsection{Supplementary Automated Evaluation}
+
+The original evaluation plan called for independent reviewers to assess evidence sufficiency and the semantic grounding of generated reports. That endpoint was not completed. A supplementary evaluation was instead conducted using five consumer AI services: ChatGPT, Claude, Gemini, DeepSeek, and Microsoft Copilot.
+
+The supplementary evaluation consisted of two stages. Stage A presented the evidence and target proposition without the generated investigation report. Evaluators were asked whether the available information supported the proposition, contradicted it, or left it unresolved.
+
+Stage B presented the evidence together with an accepted investigation report. Evaluators assessed the report's treatment of the target proposition, factual entries, recommendations, supporting rationales, and material omissions.
+
+Table~\ref{tab:audit-design} presents the distribution of supplementary evaluation assignments across the two stages. The researcher separately completed 12 evidence-only assessments and 36 report assessments. Because the researcher had prior exposure to the cases and their intended outcomes, these 48 assessments were retained separately rather than treated as independent expert judgments.
+
+\input{tables/05-audit-design}
+
+Each external AI service completed two evaluation passes, with 12 Stage A assignments and 36 Stage B assignments per pass. This produced 96 scheduled assignments per service and 480 external assignments overall.
+
+The external evaluation used batches of six assignments per conversation. Each service completed 16 batches, resulting in 80 conversation sessions across the five services. This batching arrangement was authorized after the author assessments were completed and before the external evaluation began.
+
+Within each evaluation stage, incomplete-evidence assignments preceded complete-evidence assignments. Stage A also preceded Stage B. The resulting order and shared conversation context are potential sources of dependence between judgments.
+
+Responses were captured as pasted text and preserved alongside their validation records. Recorded service designations identify the interfaces used during evaluation, but they do not independently establish the precise underlying model versions, provider routing, or server-side session behavior.
+
+\subsection{Retrospective Response Recovery}
+
+The supplementary evaluation required responses to conform to a structured contract. This contract specified assignment identifiers, permitted evidence references, acceptable report-field pointers, and the expected inventory of entry-level judgments.
+
+Some responses failed these requirements while retaining interpretable assessment content. A retrospective recovery procedure was developed to examine whether particular judgments could be recovered without generating new responses or changing their substantive classifications.
+
+The recovery specification was defined after the original evaluation results were known but before the expanded semantic analysis was produced. It was subsequently hashed and committed to preserve the applied rules.
+
+Three analytical layers were maintained. Layer A retained only judgments accepted by the original strict protocol. Layer B incorporated additional judgments that satisfied the original contract after permitted extraction or representation changes. Layer C additionally retained usable target classifications and individually valid entry-level assessments from responses that could not be fully recovered.
+
+One permitted transformation concerned references to individual unknowns within investigation reports. When a rejected response referenced an existing indexed item in the report's unknowns collection, the locator could be projected to the collection-level pointer required by the original validator. The underlying judgment was preserved, although the derived reference became less precise.
+
+Malformed response envelopes were also examined for independently parseable assessment objects that could be associated with their expected assignments. Recovery did not reconstruct missing judgments, invent citations, or resolve conflicting conclusions.
+
+The original responses and rejection dispositions remained unchanged throughout this process. The expanded analysis therefore represents a separate retrospective examination rather than a replacement of the original evaluation.
+
+\subsection{Analytical Approach}
+
+The analysis reports strict acceptance rates, source-reference classifications, structural coverage, semantic assessment categories, evaluator repeatability, and agreement between services.
+
+Agreement comparisons include only jointly assessable observations. Undefined measurements remain distinct from zero-valued results.
+
+Missing-label sensitivity bounds were also calculated for unsupported-affirmation classifications. The lower bound assumes that none of the unavailable judgments would receive that classification, while the upper bound assumes that all unavailable judgments would receive it.
+
+These bounds describe the range permitted by the missing classifications within the scheduled report-evaluation assignments. They are not confidence intervals and do not account for possible errors in the available judgments.
+
+Because the experiments involve a small collection of fictional cases, repeated assessments of the same reports, and shared evaluation conversations, individual ratings are not treated as independent experimental observations. The results are reported descriptively, with explicit denominators and coverage limitations.
+
+The originally planned uncertainty-instruction contrast required independent evidence-first adjudication and compatible report assessments. None of the six case blocks received the independent validation necessary to calculate this endpoint. The supplementary automated evaluation was therefore analyzed separately.
+
+The unsupported-certainty endpoint required a compatible evidence-only judgment from the same service and evaluation pass. This measurement was distinguished from the unsupported-affirmation classification, which could be retained as an individual report judgment without a corresponding evidence-only assessment.
+
+\subsection{Units of Analysis}
+
+The unit of analysis varies according to the measurement being reported. Report acceptance is measured at the level of scheduled generation calls, while source-reference integrity is measured at the level of emitted citation occurrences within strictly accepted reports. Semantic grounding is examined through evaluator ratings of individual investigation entries, and target-level agreement is examined through jointly assessable classifications of the same investigative proposition or report.
+
+The supplementary evaluation introduces several sources of dependence because multiple services assessed the same reports, individual services completed repeated evaluation passes, and multiple assignments were presented within shared conversations. Consequently, the number of evaluator judgments exceeds the number of distinct investigation reports and underlying cases. These observations are retained to describe evaluator behavior but are not treated as independent samples of cybersecurity investigations.
+
+\subsection{Measurement Definitions}
+
+Each reported proportion is calculated relative to its eligible observations. Strict report acceptance is measured against all scheduled generation calls, while visible-reference integrity is measured against emitted citation occurrences within strictly accepted reports. Semantic assessment proportions are calculated using eligible evaluator ratings rather than unique factual statements or investigation reports.
+
+Evaluator agreement is measured as the proportion of matching classifications among jointly assessable observations. Unavailable classifications are excluded from agreement calculations but remain represented in coverage measurements. Measurements without eligible observations remain undefined rather than being represented as zero.
+
+These measurements describe distinct properties of the experimental record. Structural acceptance does not establish reference integrity, reference integrity does not establish semantic grounding, and evaluator agreement does not establish independently verified correctness.

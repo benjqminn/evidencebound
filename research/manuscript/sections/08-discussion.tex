@@ -1,0 +1,61 @@
+\section{Discussion and Implications}\label{sec:discussion}
+
+The findings of EvidenceBound suggest that evaluating AI-generated cybersecurity investigations requires more than determining whether a report is readable, structurally valid, or accompanied by citations. These characteristics provide useful information about the generated output, but they address different aspects of investigative reliability.
+
+\subsection{Source References as a Reliability Mechanism}
+
+The historical source-reference errors illustrate a problem that may be overlooked when evaluating generated reports primarily through their apparent technical accuracy. Every nonexistent reference identified in the retrospective sample matched an action value present within the supplied evidence. The observed errors therefore involved a failure to preserve the distinction between different fields of structured information.
+
+The namespace experiment attempted to address this problem through a relatively simple change to evidence representation. Although one comparison produced a substantial reduction in cross-field reference errors, the intervention also introduced difficulties associated with report consistency and output length. Its overall effectiveness remains unresolved.
+
+This finding has implications for how evidence is presented to language models. Modifying an identifier, enforcing a citation convention, or introducing additional output requirements may affect other aspects of generation. An evaluation that examines only successfully generated reports can overlook these accompanying failures.
+
+The evidence-sufficiency experiment demonstrated a similar trade-off. Explicit citation instructions were associated with cleaner source references among accepted reports, but the corresponding conditions produced fewer strictly valid outputs. Reference integrity should therefore be evaluated alongside report availability and coverage rather than treated as an isolated indicator of improvement.
+
+\subsection{Evidence Sufficiency and Investigative Judgment}
+
+One of the central concerns motivating this research was whether models could distinguish between evidence that establishes a conclusion and evidence that merely makes it plausible.
+
+The supplementary evaluation identified considerably more unsupported-affirmation classifications under incomplete evidence than under complete evidence. This difference persisted after retrospective recovery, although its magnitude decreased as additional judgments became available.
+
+The result is consistent with the concern that generated investigations may affirm conclusions without sufficient supporting information. However, the absence of independent expert adjudication prevents the study from establishing the factual accuracy of these classifications or determining whether the original uncertainty instruction was effective.
+
+Uncertainty itself also requires careful interpretation. An investigation that refuses to reach a conclusion whenever evidence is incomplete may avoid certain unsupported assertions while failing to communicate useful findings. Conversely, an investigation that expresses uncertainty when decisive evidence is available may unnecessarily delay a warranted conclusion.
+
+Effective investigative reasoning therefore requires more than a general preference for cautious language. It requires distinguishing established facts, justified inferences, unresolved questions, and the specific information needed to resolve them.
+
+\subsection{Implications for Security Operations}
+
+The relationship between citation validity and semantic grounding is particularly relevant to security operations, where analysts may need to make decisions based on generated summaries of complex technical activity.
+
+A report may accurately reference an authentication event while incorrectly attributing the activity to a particular individual. Similarly, a recommendation may cite an available endpoint record without establishing that the proposed response is appropriate.
+
+These distinctions matter because an incorrect conclusion can influence containment and remediation decisions. Incident response guidance emphasizes the relationship between incident analysis and subsequent response activities \cite{nelson2025}. Within an AI-assisted investigation workflow, the evidence supporting an action should therefore receive scrutiny independently of the action itself.
+
+The findings support consideration of several separate validation mechanisms: whether a cited record exists, whether it supports the associated statement, whether the available evidence is sufficient to resolve the investigative question, and whether the proposed action is justified by the established findings.
+
+EvidenceBound does not establish the operational effectiveness of these mechanisms in a production security environment. Instead, it provides a controlled setting in which their differences can be examined before making broader claims about automated investigation capabilities.
+
+\subsection{Reliability of Automated Evaluation}
+
+The supplementary evaluation introduced an additional concern regarding the use of language models to assess other language models.
+
+The original validation protocol excluded nearly half of the scheduled external judgments. While some exclusions involved malformed responses, others arose because evaluators represented report-field references differently from the expected convention.
+
+Retrospective recovery demonstrated that a substantial portion of these rejected responses retained usable assessments. Recovering those judgments changed several observed measurements, including the frequency of unsupported-affirmation classifications and the degree of agreement between services.
+
+This is important because evaluation coverage is not necessarily independent of the behavior being measured. When one service consistently fails a particular structural requirement, the remaining accepted responses may represent a selective portion of its assessments.
+
+The results extend the practical concerns identified in previous research on automated language model evaluation \cite{stureborg2024,zheng2023}. In addition to potential inconsistencies in semantic judgment, researchers must consider whether the evaluation instrument successfully captures those judgments in an interpretable form.
+
+For this reason, agreement should be reported together with the number of jointly assessable observations. A high agreement rate based on very few surviving comparisons may provide less useful information than a lower agreement rate supported by broader coverage.
+
+\subsection{Implications for Evaluation Design}
+
+EvidenceBound illustrates the value of retaining unsuccessful responses as part of the experimental record. Without the original captures and their validation dispositions, examining the consequences of the response contract would have been considerably more difficult.
+
+The retrospective analysis also demonstrates why recovery should remain separate from the original evaluation. Although additional judgments can improve analytical coverage, recovery decisions are made with knowledge that the original protocol encountered difficulties. Presenting recovered results as though they were obtained through the original procedure would obscure this distinction.
+
+A transparent evaluation should therefore preserve the original measurements, document subsequent transformations, identify changes in denominators, and distinguish unavailable observations from measured failures.
+
+In this study, those practices revealed that the interpretation of generated investigations depended not only on the model and supplied evidence, but also on the procedures used to collect, validate, and compare evaluator judgments.

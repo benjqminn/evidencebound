@@ -1,0 +1,49 @@
+\section{System Design and Architecture}\label{sec:architecture}
+
+EvidenceBound was developed as a research framework for examining how language models interpret and reference cybersecurity evidence. The system separates report generation, mechanical validation, semantic assessment, and results presentation. This separation allows each stage to be examined without assuming that success in one establishes success in another.
+
+\subsection{Dimensions of Investigative Reliability}
+
+EvidenceBound distinguishes four properties of generated investigations: structural validity, source-reference integrity, semantic grounding, and evidence sufficiency. Structural validity concerns whether a generated response satisfies the requirements of the report schema. Source-reference integrity concerns whether cited identifiers correspond to records available to the model. Semantic grounding concerns whether the referenced information supports the associated statements, while evidence sufficiency concerns whether the available records establish an adequate basis for resolving the investigative question.
+
+These properties are related but not interchangeable. A structurally valid report may contain nonexistent references, while a report containing exclusively visible source identifiers may still present unsupported conclusions. Similarly, a correctly grounded observation may not provide sufficient information to resolve a broader investigative question.
+
+Measurement reliability concerns how consistently and completely the evaluation procedure captures these properties. EvidenceBound examines this additional dimension through its supplementary evaluation and retrospective recovery analysis.
+
+\subsection{Evidence Representation}
+
+Investigation cases are represented as structured collections of fictional security records. Individual records contain identifiable source references and relevant information such as timestamps, actions, outcomes, and associated entities. Depending on the case, additional context describes relationships between accounts, devices, sessions, or other components of the investigation.
+
+Each case maintains a distinction between its complete evidence inventory and the records made available to the model. This becomes particularly important when evaluating incomplete evidence. A model may reference a legitimate record that exists in the original case but was withheld from its prompt. EvidenceBound distinguishes these references from identifiers that never existed in the case.
+
+The case definitions also contain researcher-authored expectations concerning evidence sufficiency and supported conclusions. These expectations remain outside the model-visible input and are not treated as independently established ground truth.
+
+\subsection{Report Generation and Validation}
+
+The report-generation pipeline converts the selected evidence collection into a structured prompt and submits it to a locally hosted language model. The model is instructed to return an investigation report containing observations, inferences, unknowns, recommendations, and supporting references.
+
+Generated responses are preserved before validation. The validation process examines JSON syntax, compliance with the report schema, and additional consistency requirements. For example, an otherwise readable report may be rejected if it repeats the same proposition across its observations and inferences.
+
+Reports that pass these requirements become eligible for mechanical citation analysis. Rejected responses remain part of the experimental record, although measurements requiring a valid report are left undefined. This prevents unsuccessful outputs from disappearing from the reported experimental inventory.
+
+\subsection{Source-Reference and Semantic Evaluation}
+
+EvidenceBound distinguishes four categories of source references: visible, withheld, nonexistent, and ambiguous. A visible reference identifies a record supplied to the model. A withheld reference identifies a record belonging to the case but absent from the supplied evidence. Nonexistent references do not correspond to a known record, while ambiguous references cannot be classified unambiguously under the established matching rules.
+
+These checks establish whether a reference identifies an available source, but they do not determine whether the source supports the associated statement. Semantic assessment is therefore handled separately.
+
+The framework also includes diagnostic software for examining proposition matching, citation relationships, recommendation appropriateness, and assessment coverage. Researcher-authored examples are used to test how the evaluator behaves when confronted with unfamiliar propositions, incomplete support, or missing information. These examples validate specific software behavior and are not included as empirical language model results.
+
+\subsection{Research Artifact Preservation}
+
+Experimental configurations, prompt manifests, generated responses, validation outcomes, and derived analyses are retained as separate artifacts. SHA-256 hashes are used to verify the integrity of frozen inputs and preserved research outputs.
+
+This architecture also supports subsequent examination of rejected responses without overwriting the original validation results. The retrospective recovery analysis described later in this paper depends on this capability.
+
+\subsection{EvidenceBound Studio}
+
+EvidenceBound Studio is a React and TypeScript application that provides a visual interface for exploring the research. Its public-facing data is produced through deterministic Python exports rather than recalculated through a separate frontend evaluation algorithm.
+
+The application distinguishes aggregate experimental findings from fictional demonstrations of the evaluation software. Visitors can examine research results, explore relationships between claims and evidence, and investigate how incomplete information affects the interpretation of a conclusion.
+
+Studio serves as a research communication and inspection tool. It does not perform live model inference, and the usability of its interface has not been established through a formal user study.

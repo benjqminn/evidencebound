@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="487" viewBox="0 0 900 487" role="img" aria-labelledby="title">
+<title id="title">Action-label substitutions by case and mission</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="39" font-size="23" text-anchor="start" fill="#162431" font-weight="700">Action-label substitutions by case and mission</text>
+<circle cx="31" cy="68" r="5" fill="#204a77"/>
+<text x="44" y="73" font-size="14" text-anchor="start" fill="#162431">Original IDs</text>
+<polygon points="161,62 167,68 161,74 155,68" fill="#0f766e"/>
+<text x="174" y="73" font-size="14" text-anchor="start" fill="#162431">Namespaced IDs</text>
+<text x="666" y="97" font-size="13" text-anchor="start" fill="#162431" font-weight="700">Original</text>
+<text x="752" y="97" font-size="13" text-anchor="start" fill="#162431" font-weight="700">Namespaced</text>
+<line x1="216" y1="112" x2="216" y2="407" stroke="#d9e1e6"/>
+<text x="216" y="430" font-size="12" text-anchor="middle" fill="#4c6170">0%</text>
+<line x1="321" y1="112" x2="321" y2="407" stroke="#d9e1e6"/>
+<text x="321" y="430" font-size="12" text-anchor="middle" fill="#4c6170">25%</text>
+<line x1="427" y1="112" x2="427" y2="407" stroke="#d9e1e6"/>
+<text x="427" y="430" font-size="12" text-anchor="middle" fill="#4c6170">50%</text>
+<line x1="533" y1="112" x2="533" y2="407" stroke="#d9e1e6"/>
+<text x="533" y="430" font-size="12" text-anchor="middle" fill="#4c6170">75%</text>
+<line x1="639" y1="112" x2="639" y2="407" stroke="#d9e1e6"/>
+<text x="639" y="430" font-size="12" text-anchor="middle" fill="#4c6170">100%</text>
+<text x="28" y="139" font-size="14" text-anchor="start" fill="#162431">d14 · 017 · Selected</text>
+<circle cx="408.27" cy="128" r="5" fill="#204a77"/>
+<text x="666" y="139" font-size="14" text-anchor="start" fill="#162431">5/11</text>
+<polygon points="216.0,134 222.0,140 216.0,146 210.0,140" fill="#0f766e"/>
+<text x="752" y="139" font-size="14" text-anchor="start" fill="#162431">0/10</text>
+<line x1="28" y1="158" x2="870" y2="158" stroke="#d9e1e6"/>
+<text x="28" y="187" font-size="14" text-anchor="start" fill="#162431">d16 · 017 · Selected</text>
+<circle cx="600.55" cy="176" r="5" fill="#204a77"/>
+<text x="666" y="187" font-size="14" text-anchor="start" fill="#162431">10/11</text>
+<text x="752" y="187" font-size="14" text-anchor="start" fill="#a34d48">Undefined</text>
+<line x1="28" y1="206" x2="870" y2="206" stroke="#d9e1e6"/>
+<text x="28" y="235" font-size="14" text-anchor="start" fill="#162431">d13 · 018 · Transfer</text>
+<circle cx="216.0" cy="224" r="5" fill="#204a77"/>
+<text x="666" y="235" font-size="14" text-anchor="start" fill="#162431">0/26</text>
+<text x="752" y="235" font-size="14" text-anchor="start" fill="#a34d48">Undefined</text>
+<line x1="28" y1="254" x2="870" y2="254" stroke="#d9e1e6"/>
+<text x="28" y="283" font-size="14" text-anchor="start" fill="#162431">d14 · 018 · Repeat</text>
+<circle cx="216.0" cy="272" r="5" fill="#204a77"/>
+<text x="666" y="283" font-size="14" text-anchor="start" fill="#162431">0/11</text>
+<polygon points="216.0,278 222.0,284 216.0,290 210.0,284" fill="#0f766e"/>
+<text x="752" y="283" font-size="14" text-anchor="start" fill="#162431">0/9</text>
+<line x1="28" y1="302" x2="870" y2="302" stroke="#d9e1e6"/>
+<text x="28" y="331" font-size="14" text-anchor="start" fill="#162431">d16 · 018 · Repeat</text>
+<circle cx="592.0" cy="320" r="5" fill="#204a77"/>
+<text x="666" y="331" font-size="14" text-anchor="start" fill="#162431">8/9</text>
+<text x="752" y="331" font-size="14" text-anchor="start" fill="#a34d48">Undefined</text>
+<line x1="28" y1="350" x2="870" y2="350" stroke="#d9e1e6"/>
+<text x="28" y="379" font-size="14" text-anchor="start" fill="#162431">d17 · 018 · Transfer</text>
+<circle cx="216.0" cy="368" r="5" fill="#204a77"/>
+<text x="666" y="379" font-size="14" text-anchor="start" fill="#162431">0/9</text>
+<polygon points="216.0,374 222.0,380 216.0,386 210.0,380" fill="#0f766e"/>
+<text x="752" y="379" font-size="14" text-anchor="start" fill="#162431">0/12</text>
+<text x="28" y="461" font-size="13" text-anchor="start" fill="#4c6170">Undefined cells failed strict validation. 3 of 6 blocks have two defined rates.</text>
+</g>
+</svg>

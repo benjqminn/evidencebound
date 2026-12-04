@@ -1,0 +1,45 @@
+\documentclass{article}
+\usepackage{geometry}
+\usepackage{authblk}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx}
+\usepackage{flafter,placeins,capt-of}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\pagestyle{plain}
+\newcommand{\doi}[1]{DOI~\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\title{EvidenceBound: Citation Grounding, Evidence Sufficiency, and Measurement Reliability in AI-Generated Cybersecurity Investigations}
+\author{Benjamin Taylor}
+\affil{M.S. Cybersecurity, University of North Carolina at Charlotte}
+\date{3 December 2026}
+\hypersetup{pdftitle={EvidenceBound: Citation Grounding, Evidence Sufficiency, and Measurement Reliability in AI-Generated Cybersecurity Investigations},pdfauthor={Benjamin Taylor}}
+\begin{document}
+\maketitle
+\begin{abstract}
+AI-generated cybersecurity investigations may contain valid source references without establishing that their conclusions are supported by the available evidence. EvidenceBound examines this distinction through controlled development experiments, supplementary automated evaluation, and retrospective response recovery. An initial analysis identified 46 nonexistent references among 225 classifiable citation occurrences, all of which exactly matched visible evidence action values. An exploratory source-identifier intervention produced mixed results, with improvements in reference integrity accompanied by report-validation failures. A subsequent experiment evaluated citation and uncertainty instructions across six fictional investigation cases with complete and incomplete evidence, producing 36 strictly accepted reports from 48 model calls. Across five AI services, 480 supplementary evaluation assignments were closed, of which 242 satisfied the original response contract. Retrospective recovery increased usable target-label coverage to 380 assignments. Within the expanded analysis, 366 of 1,228 repeated factual-entry ratings (29.8\%) involving exclusively visible cited identifiers classified the associated entries as unsupported or contradicted. Recovery also changed observed evaluator agreement and narrowed logical missing-label sensitivity bounds for unsupported-affirmation classifications. These findings illustrate how source-reference integrity, evidence sufficiency, and evaluation coverage can influence the interpretation of generated investigations. The study remains exploratory: its fictional cases, repeated assessments, shared evaluation sessions, and absence of independent expert adjudication limit broader conclusions about model accuracy and operational effectiveness.
+
+\textit{Keywords:} artificial intelligence, cybersecurity investigations, source attribution, evidence sufficiency, automated evaluation, large language models
+\end{abstract}
+\input{sections/01-introduction}
+\input{sections/02-background}
+\input{sections/03-positioning}
+\input{sections/04-research-questions}
+\input{sections/05-architecture}
+\input{sections/06-methodology}
+\input{sections/07-results}
+\input{sections/08-discussion}
+\input{sections/09-limitations}
+\input{sections/10-reproducibility}
+\input{sections/11-future-work}
+\input{sections/12-conclusion}
+
+\bibliographystyle{spmpsci}
+\bibliography{references}
+\end{document}

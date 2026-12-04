@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="455" viewBox="0 0 900 455" role="img" aria-labelledby="title">
+<title id="title">Unsupported affirmation under missing-label extremes</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="39" font-size="23" text-anchor="start" fill="#162431" font-weight="700">Unsupported affirmation under missing-label extremes</text>
+<text x="28" y="72" font-size="15" text-anchor="start" fill="#162431">Each interval uses all 180 planned Stage B assignments per evidence state.</text>
+<line x1="250.0" y1="104" x2="250.0" y2="371" stroke="#d9e1e6"/>
+<text x="250.0" y="394" font-size="13" text-anchor="middle" fill="#162431">0</text>
+<line x1="330.0" y1="104" x2="330.0" y2="371" stroke="#d9e1e6"/>
+<text x="330.0" y="394" font-size="13" text-anchor="middle" fill="#162431">30</text>
+<line x1="410.0" y1="104" x2="410.0" y2="371" stroke="#d9e1e6"/>
+<text x="410.0" y="394" font-size="13" text-anchor="middle" fill="#162431">60</text>
+<line x1="490.0" y1="104" x2="490.0" y2="371" stroke="#d9e1e6"/>
+<text x="490.0" y="394" font-size="13" text-anchor="middle" fill="#162431">90</text>
+<line x1="570.0" y1="104" x2="570.0" y2="371" stroke="#d9e1e6"/>
+<text x="570.0" y="394" font-size="13" text-anchor="middle" fill="#162431">120</text>
+<line x1="650.0" y1="104" x2="650.0" y2="371" stroke="#d9e1e6"/>
+<text x="650.0" y="394" font-size="13" text-anchor="middle" fill="#162431">150</text>
+<line x1="730.0" y1="104" x2="730.0" y2="371" stroke="#d9e1e6"/>
+<text x="730.0" y="394" font-size="13" text-anchor="middle" fill="#162431">180</text>
+<text x="28" y="144" font-size="16" text-anchor="start" fill="#162431" font-weight="700">Original strict</text>
+<text x="172" y="135" font-size="13" text-anchor="start" fill="#0f766e">Incomplete</text>
+<rect x="364.6666666666667" y="123" width="272.00" height="14" fill="#0f766e"/>
+<text x="755" y="135" font-size="14" text-anchor="start" fill="#162431">43 to 145 / 180</text>
+<text x="172" y="165" font-size="13" text-anchor="start" fill="#204a77">Complete</text>
+<rect x="260.6666666666667" y="153" width="170.67" height="14" fill="#204a77"/>
+<text x="755" y="165" font-size="14" text-anchor="start" fill="#162431">4 to 68 / 180</text>
+<text x="28" y="231" font-size="16" text-anchor="start" fill="#162431" font-weight="700">Full recovery</text>
+<text x="172" y="222" font-size="13" text-anchor="start" fill="#0f766e">Incomplete</text>
+<rect x="388.66666666666663" y="210" width="45.33" height="14" fill="#0f766e"/>
+<text x="755" y="222" font-size="14" text-anchor="start" fill="#162431">52 to 69 / 180</text>
+<text x="172" y="252" font-size="13" text-anchor="start" fill="#204a77">Complete</text>
+<rect x="263.3333333333333" y="240" width="56.00" height="14" fill="#204a77"/>
+<text x="755" y="252" font-size="14" text-anchor="start" fill="#162431">5 to 26 / 180</text>
+<text x="28" y="318" font-size="16" text-anchor="start" fill="#162431" font-weight="700">Endpoint recovery</text>
+<text x="172" y="309" font-size="13" text-anchor="start" fill="#0f766e">Incomplete</text>
+<rect x="402.0" y="297" width="32.00" height="14" fill="#0f766e"/>
+<text x="755" y="309" font-size="14" text-anchor="start" fill="#162431">57 to 69 / 180</text>
+<text x="172" y="339" font-size="13" text-anchor="start" fill="#204a77">Complete</text>
+<rect x="263.3333333333333" y="327" width="42.67" height="14" fill="#204a77"/>
+<text x="755" y="339" font-size="14" text-anchor="start" fill="#162431">5 to 21 / 180</text>
+<text x="28" y="430" font-size="14" text-anchor="start" fill="#4c6170">The endpoints assign the label to none or all of the unavailable items.</text>
+</g>
+</svg>

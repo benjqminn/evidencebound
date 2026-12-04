@@ -1,0 +1,37 @@
+\section{Background and Related Work}\label{sec:background}
+
+\subsection{Large Language Models in Cybersecurity}
+
+Evaluating a language model for cybersecurity depends considerably on the task it is expected to perform. Identifying malicious code, interpreting authentication records, and reconstructing an incident from multiple sources require different kinds of reasoning. A model's performance in one area does not necessarily establish its reliability in another.
+
+Deason et al.~\cite{deason2025} address defensive cybersecurity capabilities through CyberSOCEval, a benchmark focused on malware analysis and threat intelligence reasoning. Wu et al.~\cite{wu2026} approach security investigations more directly through ExCyTIn-Bench, which evaluates language model agents using investigation questions derived from relationships across security logs. Their benchmark incorporates telemetry from a controlled Azure environment, allowing agents to investigate questions that require information from multiple records.
+
+EvidenceBound differs from these approaches in its experimental scope. The model is not responsible for discovering additional records or navigating a security information and event management (SIEM) environment. Instead, it receives a fixed evidence collection and must construct an investigation from that information. Removing external retrieval from the experiment allows greater attention to be placed on how the supplied evidence is interpreted and referenced.
+
+\subsection{Source Attribution and Factual Grounding}
+
+Previous research has established that evaluating generated text requires more than examining whether a response sounds reasonable. Rashkin et al.~\cite{rashkin2023} formalize source attribution through AIS, while Gao et al.~\cite{gao2023} evaluate citation quality independently of answer correctness through ALCE. Both approaches recognize that generated statements need to be examined against their supporting information.
+
+Min et al.~\cite{min2023} introduce a more granular approach through FActScore, which decomposes generated text into individual factual statements and evaluates their support against a knowledge source. This is particularly relevant to cybersecurity investigations because a report can contain several accurate observations alongside an unsupported conclusion about an attacker's identity, activity, or intent. An overall correctness score may obscure that individual error.
+
+EvidenceBound evaluates structured investigation entries rather than implementing FActScore's factual decomposition and retrieval procedure. Its mechanical citation checks establish whether referenced identifiers correspond to available records. Semantic evaluation addresses whether those records support the associated conclusions. Neither measurement establishes that the model actually relied on the cited information during generation, a separate problem examined by Wallat et al.~\cite{wallat2025}.
+
+\subsection{Evidence Sufficiency and Uncertainty}
+
+An important distinction in evidence-based reasoning is the difference between a proposition being false and a proposition being unresolved. The FEVER dataset introduced by Thorne et al.~\cite{thorne2018} addresses this through classifications that distinguish supporting evidence, refuting evidence, and insufficient information. Rajpurkar et al.~\cite{rajpurkar2018} investigate a similar problem through SQuAD 2.0, which introduces questions that cannot be answered from their accompanying passages.
+
+Security investigations frequently involve comparable information gaps. For example, an accepted request to revoke access does not necessarily establish that revocation became effective. Without information about the resulting state transition, an investigator may be unable to determine whether access was actually removed before a particular deadline.
+
+EvidenceBound examines this problem by constructing paired evidence collections. The complete collection includes a designated record intended to resolve the investigation question, while the incomplete collection withholds that record. The question itself remains unchanged. Although this shares conceptual similarities with fact verification and unanswerable-question research, the cases, evidence boundaries, prompting conditions, and evaluation procedures were developed specifically for EvidenceBound.
+
+\subsection{Automated Evaluation and Measurement Reliability}
+
+Language models have also been investigated as a means of evaluating generated content. Zheng et al.~\cite{zheng2023} found that strong language model evaluators could approximate human preferences in their evaluated settings, while identifying limitations involving response position, verbosity, and preferences toward particular model outputs. Stureborg et al.~\cite{stureborg2024} identified additional concerns involving inconsistent ratings, familiarity bias, and anchoring during multi-attribute evaluation.
+
+These findings are relevant when interpreting automated assessments of security investigations. Agreement between two evaluators does not establish that their shared judgment is correct. It may indicate consistency, but establishing correctness requires a separate evidentiary basis.
+
+There is also a practical problem with collecting automated judgments. An evaluator must communicate its assessment in a format that the receiving system can interpret. Geng et al.~\cite{geng2025} investigate structured output generation through JSONSchemaBench, examining the capabilities and limitations of constrained generation across JSON schemas.
+
+The supplementary evaluation applied the response contract to captured replies after generation. The local report-generation calls supplied a report JSON Schema to Ollama and separately subjected returned text to strict validation. Some evaluation responses contain interpretable judgments while failing structural or referential requirements. Rejecting such responses preserves the original evaluation contract, but it can also exclude information from the analysis. If rejection rates differ across services or experimental conditions, the resulting measurements may depend partly on which responses remain available.
+
+The retrospective component of EvidenceBound examines this relationship by comparing the originally accepted judgments with additional judgments recovered through documented rules. Its purpose is not to replace the original results, but to investigate how response validation affects analytical coverage and interpretation.

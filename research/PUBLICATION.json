@@ -1,0 +1,61 @@
+{
+  "aggregate_companion": {
+    "access": "open",
+    "author": "Benjamin Taylor",
+    "bytes": 750713,
+    "deposit_status": "published",
+    "doi": "10.5281/zenodo.24834593",
+    "filename": "EvidenceBound-Zenodo-Deposit.zip",
+    "publication_date": "2026-12-04",
+    "publisher": "Zenodo",
+    "record": "https://zenodo.org/records/24834593",
+    "registered_licenses": [
+      {
+        "identifier": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      },
+      {
+        "identifier": "MIT",
+        "url": "https://opensource.org/licenses/MIT"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.24803905",
+        "relation": "IsSupplementTo",
+        "resource_type": "Preprint",
+        "scheme": "DOI"
+      }
+    ],
+    "resource_type": "Dataset",
+    "sha256": "74e333b72f758d311d277d5540519223b4d3dcca95a901208789b842a40225ff",
+    "title": "EvidenceBound: Aggregate Research Reproduction Package",
+    "url": "https://doi.org/10.5281/zenodo.24834593",
+    "version": null
+  },
+  "preprint": {
+    "access": "open",
+    "archived_file": "manuscript/EvidenceBound-zenodo-24803905.pdf",
+    "author": "Benjamin Taylor",
+    "bytes": 517995,
+    "doi": "10.5281/zenodo.24803905",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "publication_date": "2026-12-03",
+    "publisher": "Zenodo",
+    "record": "https://zenodo.org/records/24803905",
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.24834593",
+        "relation": "IsSupplementedBy",
+        "resource_type": "Dataset",
+        "scheme": "DOI"
+      }
+    ],
+    "resource_type": "Preprint",
+    "sha256": "92e4a8411b8b26c37ecdeaf7dde8de2c02941a63c9ae86c0e20549c926f1deb3",
+    "title": "EvidenceBound: Citation Grounding, Evidence Sufficiency, and Measurement Reliability in AI-Generated Cybersecurity Investigations",
+    "url": "https://doi.org/10.5281/zenodo.24803905",
+    "version": "1.0"
+  }
+}

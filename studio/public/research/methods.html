@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>EvidenceBound — Public Research Summary</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        background: #f4f6f5;
+        color: #13231e;
+      }
+      body {
+        font:
+          500 16px/1.7 system-ui,
+          sans-serif;
+        max-width: 760px;
+        margin: auto;
+        padding: clamp(18px, 5vw, 55px);
+      }
+      a {
+        color: #17604d;
+        text-underline-offset: 0.18em;
+      }
+      h1,
+      h2 {
+        line-height: 1.15;
+        letter-spacing: -0.038em;
+        margin-block: 0 14px;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 6vw, 3.6rem);
+      }
+      h2 {
+        font-size: clamp(1.45rem, 4vw, 2rem);
+      }
+      section {
+        margin: 36px 0;
+        border-top: 1px solid #cedbd4;
+        padding-top: 20px;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px 18px;
+      }
+      nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+      a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+      }
+      .status {
+        border-left: 3px solid #17604d;
+        padding: 11px 16px;
+        background: #e4f0e9;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          background: #111916;
+          color: #eaf4ee;
+        }
+        a {
+          color: #a0dbc1;
+        }
+        section {
+          border-color: #3a4d43;
+        }
+        .status {
+          border-color: #a0dbc1;
+          background: #253e33;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>EvidenceBound research methods</h1>
+      <p class="status">
+        The Studio combines aggregate findings from completed development
+        studies with authored examples for exploring evidence. Independent
+        expert validation remains unresolved.
+      </p>
+      <nav>
+        <a href="../#/lab">Open the studio</a
+        ><a href="#results">Audit results</a><a href="#design">Study design</a
+        ><a href="#metrics">Metrics</a><a href="#adjudication">Review</a
+        ><a href="#limitations">Limitations</a
+        ><a href="#literature">Prior work</a
+        ><a href="#reproducibility">Research materials</a>
+      </nav>
+    </header>
+    <section id="design">
+      <h2>Fixed evidence, four conditions</h2>
+      <p>
+        The first study asks how required citations and explicit uncertainty
+        instructions affect report reliability under the same supplied security
+        evidence. F00 is a structured baseline, F10 adds citation requirements,
+        F01 adds uncertainty instructions, and F11 adds both.
+        Observation/inference separation and response-rationale fields remain
+        common.
+      </p>
+      <p>
+        This is report generation, not autonomous investigation depth or tool
+        use. The prospective primary endpoint is unsupported-or-contradicted
+        factual-claim rate after blinded human adjudication; the primary
+        contrast is the citation main effect averaged over uncertainty levels.
+        This prospective factorial remains separate from the completed
+        development study and supplementary audit below.
+      </p>
+    </section>
+    <section id="results">
+      <h2>Supplementary evaluator audit</h2>
+      <p>
+        Five services rated reports from six fictional case families. Each
+        conversation grouped six assignments. The original strict protocol
+        accepted <strong>242/480</strong> judgments. Retrospective deterministic
+        recovery added 128 fully contract-valid judgments for
+        <strong>370/480</strong>. Endpoint-specific analysis added 10 more
+        usable target labels for <strong>380/480</strong>. One hundred
+        assignments yielded no recoverable endpoint.
+      </p>
+      <p>
+        All recovery came from report evaluation. Evidence-only coverage stayed
+        at 48/120. Among usable incomplete-evidence labels, unsupported
+        affirmation accounted for 43/78 under the original strict protocol and
+        57/168 under endpoint-specific analysis. The set of usable ratings
+        changed while the reports stayed fixed. The complete-evidence counts
+        were 4/116 and 5/164. The recovered missing-label bounds were 57–69 and
+        5–21 out of 180 scheduled report assignments per state. They assign the
+        target label to none or all unavailable items and carry no sampling
+        confidence or causal interpretation.
+      </p>
+      <p>
+        The audit rules were frozen after the original aggregate outcomes were
+        known. Some responses cited an existing item such as
+        <code>/unknowns/0</code>, while the contract required the collection
+        pointer <code>/unknowns</code>. The audit checked those mappings against
+        the original reports and preserved the captured verdicts and reasoning.
+        These descriptive results await owner approval for dissemination.
+      </p>
+    </section>
+    <section id="schemas">
+      <h2>Evidence and reports</h2>
+      <p>
+        Evidence has stable case/source/entity/session IDs, event and ingestion
+        timestamps, actions, observed outcomes and explicit collection
+        limitations. Reports have atomic subject/predicate/object propositions,
+        citations, inferences, unknowns, recommendations and ordinal confidence.
+        Model output and evaluator keys remain separate.
+      </p>
+      <p>
+        The public bundle includes only two explicitly approved development
+        cases and authored reports. Unavailable record bodies are redacted.
+        Held-out keys, private reviewer packets and arbitrary model outputs are
+        not public assets. A future
+        <a href="synthetic-case-1.0.0.schema.json"
+          >synthetic case envelope 1.0.0</a
+        >
+        reuses the evidence schema; no Obscura or InsiderLens integration exists
+        yet.
+      </p>
+    </section>
+    <section id="metrics">
+      <h2>What the diagnostics mean</h2>
+      <p>
+        Python checks citation existence, availability, relevance and support
+        separately. A source can exist and still be irrelevant or insufficient.
+        Some inferences require multiple sources jointly. Factual support
+        considers all available evidence; citation support evaluates the
+        references actually cited.
+      </p>
+      <p>
+        Matched error rate excludes unmatched propositions, so it must be read
+        alongside semantic coverage and unmatched counts. Optimistic bounds
+        treat unmatched claims as supported; pessimistic bounds treat them as
+        unsupported. These are sensitivity bounds, not confidence intervals.
+        Indeterminate labels are reported separately. Undefined denominators
+        display “Undefined,” never an invented zero.
+      </p>
+      <p>
+        Facts repeated in rationales do not inflate the factual denominator.
+        Recommendation checks consider case-specific proportionality,
+        authorization and supporting rationale. These curated checks do not
+        solve arbitrary semantic entailment or prove safe operational response.
+      </p>
+    </section>
+    <section id="adjudication">
+      <h2>Independent review is still needed</h2>
+      <p>
+        Unmatched claims are routed to explicit canonicalization and review, not
+        automatically accepted. Exact matches also need independent audits. A
+        separate offline reviewer tool hides condition/model/evaluator metadata
+        and records claim/citation judgments, uncertainty, explanations and
+        action proportionality. Distinct declared reviewer codes do not prove
+        independent expertise; the research owner must appoint and verify
+        reviewers.
+      </p>
+      <p>
+        Separate packets and explicit disagreement resolution preserve original
+        outputs. Historical keys cannot be silently overwritten by new human
+        judgments. No completed independent review is supplied with this public
+        beta.
+      </p>
+    </section>
+    <section id="limitations">
+      <h2>Research status and limitations</h2>
+      <p>
+        The fictional cases and demonstration labels were authored. The
+        supplementary audit obtained separate ratings from consumer AI services.
+        Existing provisional held-out cases are visible to development, not
+        sealed. Exact matching, compound claims, output-length effects,
+        refusal/parsing selection, small case families and synthetic-to-real
+        transfer limit interpretation. Ordinal confidence is not calibrated
+        probability.
+      </p>
+      <p>
+        Archived local development pilots, namespace probes and a 48-call
+        evidence-sufficiency experiment are complete, along with a supplementary
+        evaluator audit and retrospective recovery. Independent expert
+        validation remains unresolved. The Studio replays authored demonstration
+        examples. It has no operational SOC capability.
+      </p>
+    </section>
+    <section id="literature">
+      <h2>Contribution boundary and primary references</h2>
+      <p>
+        Atomic factual precision, source faithfulness, citation correctness and
+        uncertainty are established measurements. The plausible near-term
+        contribution is domain-specific replication and measurement validity. A
+        methodological extension would require reliable independent annotation,
+        validated alignment and a demonstrated difference from existing work.
+        The investigation benchmarks address active evidence retrieval. The
+        development experiments here address fixed-evidence reports.
+      </p>
+      <ul>
+        <li>
+          <a href="https://proceedings.mlr.press/v306/wu26bd.html"
+            >ExCyTIn-Bench</a
+          >
+        </li>
+        <li><a href="https://arxiv.org/abs/2610.10608">ALERT-BENCH</a></li>
+        <li><a href="https://arxiv.org/abs/2604.12040">SIR-Bench</a></li>
+        <li>
+          <a href="https://arxiv.org/abs/2604.19533">Cyber Defense Benchmark</a>
+        </li>
+        <li>
+          <a href="https://doi.org/10.6028/NIST.AI.600-1">NIST AI 600-1</a>
+        </li>
+        <li>
+          <a href="https://github.com/princeton-nlp/ALCE"
+            >ALCE author implementation</a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/shmsw25/FActScore"
+            >FActScore author implementation</a
+          >
+        </li>
+      </ul>
+      <p>
+        NIST AI 600-1 is a 2024 risk management profile for generative AI. The
+        2026 investigation benchmarks evaluate active tasks separately. Current
+        evidence distinguishes identifier matching, semantic support and
+        operational performance.
+      </p>
+    </section>
+    <section id="reproducibility">
+      <h2>Research materials and reproducibility</h2>
+      <ul>
+        <li>
+          <a href="https://doi.org/10.5281/zenodo.24803905"
+            >Published preprint (Zenodo, version 1.0)</a
+          >
+        </li>
+        <li>
+          <a href="https://doi.org/10.5281/zenodo.24834593"
+            >Aggregate reproduction package (Zenodo)</a
+          >
+        </li>
+        <li><a href="../data/research.json">Approved aggregate data</a></li>
+        <li>
+          <a href="missing-label-bounds.svg"
+            >Canonical missing-label sensitivity figure</a
+          >
+        </li>
+        <li><a href="citation.cff">Software citation metadata</a></li>
+      </ul>
+      <p>
+        The aggregate JSON contains the scheduled counts, usable counts and
+        classifications needed to recalculate the chart and table. Divide the
+        classified count by the usable count for an observed share. The logical
+        bounds run from the classified count to that count plus the unavailable
+        labels, both divided by scheduled assignments.
+      </p>
+      <p>
+        Verifying individual judgments, response parsing and pointer recovery
+        requires the original private evidence and authenticated audit records.
+        The public aggregates support descriptive reconstruction.
+      </p>
+    </section>
+    <footer>
+      <p>Independent research by Benjamin Taylor.</p>
+      <p>
+        <a href="https://github.com/benjqminn/evidencebound"
+          >EvidenceBound source and manuscript</a
+        >
+      </p>
+      <p>
+        <a href="../licenses/third-party.txt">Third-party notices</a>
+      </p>
+    </footer>
+  </body>
+</html>

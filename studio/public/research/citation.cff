@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "Cite the manuscript for the scientific findings and this record for the software."
+title: EvidenceBound Research Studio
+type: software
+authors:
+  - family-names: Taylor
+    given-names: Benjamin
+version: 0.2.0-rc.2
+repository-code: https://github.com/benjqminn/evidencebound
+abstract: A static research interface for exploring evidence grounding and evaluator measurement in fictional cybersecurity investigations.
+keywords:
+  - cybersecurity investigations
+  - source attribution
+  - evidence sufficiency
+  - automated evaluation
+preferred-citation:
+  type: report
+  title: "EvidenceBound: Citation Grounding, Evidence Sufficiency, and Measurement Reliability in AI-Generated Cybersecurity Investigations"
+  authors:
+    - family-names: Taylor
+      given-names: Benjamin
+  year: 2026
+  date-released: "2026-12-03"
+  version: "1.0"
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.24803905
+  url: https://zenodo.org/records/24803905
+references:
+  - type: data
+    title: "EvidenceBound: Aggregate Research Reproduction Package"
+    authors:
+      - family-names: Taylor
+        given-names: Benjamin
+    year: 2026
+    date-released: "2026-12-04"
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.24834593
+    url: https://zenodo.org/records/24834593

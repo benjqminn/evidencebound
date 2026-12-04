@@ -1,0 +1,25 @@
+\section{Research Questions and Contributions}\label{sec:research-questions}
+
+EvidenceBound developed around four research questions. The first two concern the behavior of generated investigations, while the remaining questions examine how those investigations are evaluated.
+
+\subsection{RQ1: How do source-reference errors emerge in AI-generated cybersecurity investigations, and can changing identifier representation reduce their occurrence?}
+
+The initial exploratory hypothesis was that namespacing source identifiers could reduce the substitution of evidence action values for legitimate record identifiers. Report validity and citation coverage were also examined because an apparent improvement in citation behavior may come at the expense of usable output.
+
+\subsection{RQ2: How do citation and uncertainty instructions affect investigative conclusions when decisive evidence is unavailable?}
+
+The primary exploratory hypothesis was that explicit uncertainty instructions would reduce unsupported certainty under incomplete evidence. Complete-evidence performance was retained as a comparison to distinguish appropriate restraint from unnecessary abstention.
+
+\subsection{RQ3: How consistently do automated evaluators assess evidence sufficiency and the grounding of generated investigation reports?}
+
+The supplementary evaluation examines judgment availability, agreement between services, repeatability across evaluation passes, and the relationship between source-reference validity and rated semantic support.
+
+\subsection{RQ4: How do structured response requirements affect evaluation coverage and the interpretation of experimental results?}
+
+This question emerged after substantial validation failures were observed during the supplementary evaluation. A retrospective recovery analysis was conducted to examine whether rejected responses contained usable judgments and whether recovering those judgments changed the observed findings.
+
+EvidenceBound makes four principal contributions to the examination of AI-generated cybersecurity investigations. First, it establishes a fixed-evidence investigation framework that distinguishes model-visible records from withheld information and preserves the relationship between generated conclusions and their cited sources. Second, it characterizes a recurring cross-field reference error and examines whether modifying source-identifier representation can reduce its occurrence without compromising report availability.
+
+Third, it introduces a paired evidence-withholding experiment designed to examine reference integrity and investigative conclusions under different levels of evidence availability. Fourth, it provides an auditable retrospective recovery analysis that preserves original evaluation outcomes while examining how response-validation requirements affect analytical coverage, semantic assessment, and evaluator agreement.
+
+Together, these contributions provide a framework for examining distinct properties of investigative reliability. They are intended to support further research into evidence grounding and evaluation design rather than establish general model competence or operational effectiveness in security environments.
